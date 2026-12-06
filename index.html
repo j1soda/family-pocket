@@ -54,7 +54,8 @@
       transform: scale(1.01);
     }
     .card-swap-selected {
-      ring: 3px solid #f59e0b !important;
+      outline: 3px solid #f59e0b !important;
+      outline-offset: 2px;
       background-color: #fffbeb !important;
     }
 
@@ -131,8 +132,8 @@
       max-width: var(--mobile-frame-width) !important;
     }
 
-    /* Force multi-column content grids to 100% 1-column stack in Mobile View, EXCEPT the 6-column bottom nav */
-    body.is-mobile-view #appShellContainer .grid {
+    /* Force multi-column content grids to 100% 1-column stack in Mobile View, excluding bottom nav & 2-col grids */
+    body.is-mobile-view #appShellContainer .grid:not(.mobile-bottom-nav-grid):not(.mob-grid-2) {
       grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
     }
     body.is-mobile-view #appShellContainer .mob-grid-2 {
@@ -141,6 +142,8 @@
     body.is-mobile-view #mobileBottomNav .mobile-bottom-nav-grid {
       display: grid !important;
       grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      flex-direction: row !important;
+      align-items: stretch !important;
     }
     body.is-mobile-view #appShellContainer [class*="lg:col-span-"],
     body.is-mobile-view #appShellContainer [class*="md:col-span-"],
@@ -150,7 +153,7 @@
       max-width: 100% !important;
     }
 
-    /* Mobile Card-List Transformation for tables (#txFullTableBody, #dashboardRecentList, #firstChildTxTable, #secondChildTxTable, #monthlyHistoryTableBody) */
+    /* Mobile Card-List Transformation for tables */
     body.is-mobile-view #txFullTable thead,
     body.is-mobile-view #dashboardRecentTable thead,
     body.is-mobile-view #firstChildTableWrap thead,
@@ -184,69 +187,6 @@
       font-size: calc(13px * var(--mobile-font-scale)) !important;
       text-align: left !important;
       word-break: keep-all !important;
-    }
-    body.is-mobile-view .hide-in-mobile {
-      display: none !important;
-    }
-    body.is-mobile-view #mobileDeviceBar,
-    body.is-mobile-view #mobileBottomNav {
-      display: flex !important;
-    }
-    body.is-mobile-view #mobileBottomNav {
-      max-width: var(--mobile-frame-width) !important;
-    }
-
-    /* Force multi-column content grids to 100% 1-column stack in Mobile View, excluding bottom nav & 2-col grids */
-    body.is-mobile-view .grid:not(.mobile-bottom-nav-grid):not(.mob-grid-2) {
-      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
-    }
-    body.is-mobile-view .mob-grid-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-    body.is-mobile-view #mobileBottomNav .mobile-bottom-nav-grid {
-      display: grid !important;
-      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-      flex-direction: row !important;
-      align-items: stretch !important;
-    }
-    body.is-mobile-view [class*="lg:col-span-"],
-    body.is-mobile-view [class*="md:col-span-"],
-    body.is-mobile-view [class*="col-span-"] {
-      grid-column: span 1 / span 1 !important;
-      width: 100% !important;
-      max-width: 100% !important;
-    }
-
-    /* Mobile Card-List Transformation for 7-column tables (#txFullTableBody, #dashboardRecentList) */
-    body.is-mobile-view #txFullTable thead,
-    body.is-mobile-view #dashboardRecentTable thead,
-    body.is-mobile-view #firstChildTableWrap thead,
-    body.is-mobile-view #secondChildTableWrap thead {
-      display: none !important;
-    }
-    body.is-mobile-view #txFullTableBody tr,
-    body.is-mobile-view #dashboardRecentList tr,
-    body.is-mobile-view #firstChildTxTable tr,
-    body.is-mobile-view #secondChildTxTable tr {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      gap: 6px !important;
-      padding: 12px 14px !important;
-      margin-bottom: 10px !important;
-      background: #ffffff !important;
-      border: 1px solid #e2e8f0 !important;
-      border-radius: 14px !important;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
-    }
-    body.is-mobile-view #txFullTableBody tr td,
-    body.is-mobile-view #dashboardRecentList tr td,
-    body.is-mobile-view #firstChildTxTable tr td,
-    body.is-mobile-view #secondChildTxTable tr td {
-      border: none !important;
-      padding: 2px 4px !important;
-      font-size: calc(13px * var(--mobile-font-scale)) !important;
-      text-align: left !important;
     }
     body.is-mobile-view #txFullTableBody tr td:nth-child(1),
     body.is-mobile-view #dashboardRecentList tr td:nth-child(1) { order: 1; font-weight: 600; color: #64748b; }
@@ -357,7 +297,7 @@
 
     <!-- TOP HEADER -->
     <header class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 cursor-pointer group" id="headerBrandArea" title="클릭하여 가족·아기 이름 및 개월/주수 설정">
+      <div class="flex items-center gap-3 cursor-pointer group" id="headerBrandArea" title="클릭하여 가족·아기 이름 및 기준월 설정">
         <!-- Custom 3D-Styled Wallet SVG Logo with Heart & Two Stars -->
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 border border-indigo-100 shadow-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition">
           <svg id="headerAppLogoSvg" viewBox="0 0 120 120" class="w-10 h-10 drop-shadow-sm">
@@ -403,10 +343,10 @@
             <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight group-hover:text-indigo-600 transition">
               패밀리 포켓 <span class="text-xs font-semibold text-indigo-600">Family Pocket</span>
             </h1>
-            <span id="headerMonthBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200">
-              2026년 11월
+            <span id="headerMonthBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 whitespace-nowrap">
+              2026년 12월
             </span>
-            <button type="button" id="cloudSyncBadge" onclick="event.stopPropagation();" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1" title="클릭하여 실시간 클라우드 동기화 상태 및 규칙 확인">
+            <button type="button" id="cloudSyncBadge" onclick="event.stopPropagation();" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1 whitespace-nowrap" title="클릭하여 실시간 클라우드 동기화 상태 및 규칙 확인">
               <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
               <span id="cloudSyncText">클라우드 실시간 연결 중...</span>
             </button>
@@ -501,16 +441,29 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">📊 맞벌이 부부 & 4인 가족 실시간 정산 대시보드</h2>
-          <p class="text-xs text-slate-500">수입·지출·예산 신호등·카드 실적과 아기 지출을 실시간으로 집계합니다.</p>
+          <p class="text-xs text-slate-500">달이 바뀌면 자동으로 새 달로 전환되며, 전달 데이터는 [월별 누적 흐름]에 누적 기록됩니다.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="btnOpenBudgetModal" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
+          <!-- Shared Month Switcher -->
+          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-1.5 py-1 shadow-2xs">
+            <button type="button" class="btn-shared-prev-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="이전 달 보기">◀</button>
+            <span id="dashActiveMonthLabel" class="px-2 text-xs font-extrabold text-indigo-700 whitespace-nowrap">2026년 12월</span>
+            <button type="button" class="btn-shared-next-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="다음 달 보기">▶</button>
+            <button type="button" class="btn-shared-curr-month hidden px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0">이번 달</button>
+          </div>
+          <button type="button" id="btnOpenBudgetModal" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition whitespace-nowrap">
             🚦 카테고리별 예산 설정
           </button>
-          <button type="button" id="btnOpenBackupModal" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+          <button type="button" id="btnOpenBackupModal" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition whitespace-nowrap">
             💾 백업·엑셀·기기이동
           </button>
         </div>
+      </div>
+
+      <!-- Past Month Viewing Banner (Shown only when browsing a past month) -->
+      <div id="pastMonthNoticeBanner" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
+        <span id="pastMonthNoticeText" class="font-semibold">현재 과거 월 데이터를 조회 중입니다.</span>
+        <button type="button" class="btn-shared-curr-month px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold whitespace-nowrap">이번 달로 돌아가기</button>
       </div>
 
       <!-- KPI 4 Cards -->
@@ -551,7 +504,7 @@
           </div>
         </div>
 
-        <!-- Baby Expense (Named '아기 지출' per user request) -->
+        <!-- Baby Expense -->
         <div class="bg-white rounded-2xl p-4 border border-amber-200/90 shadow-xs space-y-2 bg-gradient-to-br from-white to-amber-50/40">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-amber-900">아기 지출</span>
@@ -645,7 +598,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">📈 월별 누적 흐름 & 시계열 비교</h2>
-          <p class="text-xs text-slate-500">월별 총수입·총지출·순저축 추이와 아기 지출 흐름을 한눈에 비교합니다.</p>
+          <p class="text-xs text-slate-500">전달 마감 데이터와 이번 달 실시간 데이터가 자동으로 누적 기록됩니다.</p>
         </div>
         <button type="button" id="btnOpenMonthlyModal" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
           + 월별 데이터 추가/수정
@@ -681,7 +634,7 @@
         <div class="flex items-center gap-2">
           <span class="text-xs font-extrabold text-slate-800 whitespace-nowrap">📅 추이 차트 구간</span>
           <span id="monthlyChartRangeBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 whitespace-nowrap">
-            2026-11
+            2026-11 ~ 2026-12
           </span>
         </div>
         <div class="flex items-center gap-1.5 ml-auto flex-nowrap">
@@ -838,7 +791,7 @@
             </div>
             <div id="recurringSummaryList" class="space-y-1 text-[11px] text-slate-600 max-h-36 overflow-y-auto"></div>
             <div class="flex items-center gap-2 pt-1">
-              <input type="month" id="recurringTargetMonth" value="2026-11" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold">
+              <input type="month" id="recurringTargetMonth" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold">
               <button type="button" id="btnApplyRecurringBatch" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
                 ⚡ 고정내역 일괄 등록
               </button>
@@ -854,6 +807,9 @@
               <p id="txFilterCountText" class="text-xs text-slate-500">조건 일치 내역: 총 0건</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
+              <select id="filterTxMonth" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-semibold">
+                <option value="ALL">전체 연월</option>
+              </select>
               <select id="filterTxType" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-semibold">
                 <option value="ALL">전체 (수입+지출)</option>
                 <option value="EXPENSE">지출만</option>
@@ -899,7 +855,13 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">💳 카드별 지출 현황 & 전월 실적 트래커</h2>
-          <p class="text-xs text-slate-500">카드를 드래그하거나 <strong>[⠿ #번호]</strong> 클릭 또는 <strong>[◀][▶]</strong> 버튼으로 위치를 자유롭게 바꿀 수 있습니다.</p>
+          <p class="text-xs text-slate-500">달이 바뀌면 당월 실적이 자동 초기화되며, 카드를 드래그하거나 <strong>[⠿ #번호]</strong> · <strong>[◀][▶]</strong> 버튼으로 위치를 바꿀 수 있습니다.</p>
+        </div>
+        <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-1.5 py-1 shadow-2xs">
+          <button type="button" class="btn-shared-prev-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="이전 달 보기">◀</button>
+          <span id="cardsMonthBadge" class="px-2 text-xs font-extrabold text-indigo-700 whitespace-nowrap">2026년 12월</span>
+          <button type="button" class="btn-shared-next-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="다음 달 보기">▶</button>
+          <button type="button" class="btn-shared-curr-month hidden px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0">이번 달</button>
         </div>
       </div>
 
@@ -938,7 +900,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-extrabold text-slate-900">🎁 국민행복카드 · 정부지원 바우처 잔액 트래커</h3>
-            <p class="text-xs text-slate-500">임신·출산 진료비 바우처, 첫만남이용권 등의 초기 부여 총액 대비 사용 금액을 차감하여 남은 잔액을 추적합니다.</p>
+            <p class="text-xs text-slate-500">임신·출산 진료비 바우처, 첫만남이용권 등의 초기 부여 총액 대비 누적 사용 금액을 차감하여 남은 잔액을 추적합니다.</p>
           </div>
           <button type="button" id="btnAddVoucher" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold transition">
             + 바우처 추가
@@ -955,11 +917,19 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">👶 아기 지출 트래커</h2>
-          <p class="text-xs text-slate-500">상단 세부 항목 카드의 <strong>[✏️]</strong> 버튼으로 항목명을 직접 수정하거나 새 항목을 추가할 수 있습니다.</p>
+          <p class="text-xs text-slate-500">달이 바뀌면 당월 지출이 자동 초기화되며(전달은 월별흐름에 누적), <strong>[✏️]</strong> 버튼으로 세부 항목명을 수정할 수 있습니다.</p>
         </div>
-        <button type="button" id="btnBabyQuickAdd" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
-          + 수입/지출 등록
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-1.5 py-1 shadow-2xs">
+            <button type="button" class="btn-shared-prev-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="이전 달 보기">◀</button>
+            <span id="babyMonthBadge" class="px-2 text-xs font-extrabold text-indigo-700 whitespace-nowrap">2026년 12월</span>
+            <button type="button" class="btn-shared-next-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="다음 달 보기">▶</button>
+            <button type="button" class="btn-shared-curr-month hidden px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0">이번 달</button>
+          </div>
+          <button type="button" id="btnBabyQuickAdd" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition whitespace-nowrap">
+            + 수입/지출 등록
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -971,7 +941,7 @@
               <h3 id="firstChildTrackerTitle" class="text-base font-extrabold text-slate-900 mt-1">👦 첫째 하준 (17개월) 지출 트래커</h3>
             </div>
             <div class="text-right">
-              <span class="text-[11px] text-slate-400">이번 달 합계</span>
+              <span class="text-[11px] text-slate-400">당월 합계</span>
               <div id="firstChildTotalAmount" class="text-xl font-extrabold text-sky-700">0원</div>
             </div>
           </div>
@@ -1003,7 +973,7 @@
               <h3 id="secondChildTrackerTitle" class="text-base font-extrabold text-slate-900 mt-1">👶 둘째 뽀미 (22주) 지출 트래커</h3>
             </div>
             <div class="text-right">
-              <span class="text-[11px] text-slate-400">이번 달 합계</span>
+              <span class="text-[11px] text-slate-400">당월 합계</span>
               <div id="secondChildTotalAmount" class="text-xl font-extrabold text-amber-700">0원</div>
             </div>
           </div>
@@ -1037,11 +1007,19 @@
         <div>
           <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">CFP 공인 재무설계사 엔진</span>
           <h2 class="text-lg font-extrabold text-slate-900 mt-1">📑 맞벌이 4인 가구 맞춤형 월간 재정 진단 리포트</h2>
-          <p id="cfpFamilySubtitle" class="text-xs text-slate-500">현재 가계부 데이터를 기반으로 저축률·카드 실적·출산 예산을 실시간 분석합니다.</p>
+          <p id="cfpFamilySubtitle" class="text-xs text-slate-500">현재 기준 월 가계부 데이터를 기반으로 저축률·카드 실적·출산 예산을 실시간 분석합니다.</p>
         </div>
-        <button type="button" id="btnCopyCfpReport" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
-          📋 리포트 전문 복사하기
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-1.5 py-1">
+            <button type="button" class="btn-shared-prev-month px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="이전 달 리포트 보기">◀</button>
+            <span id="cfpMonthBadge" class="px-2 text-xs font-extrabold text-indigo-700 whitespace-nowrap">2026년 12월</span>
+            <button type="button" class="btn-shared-next-month px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="다음 달 리포트 보기">▶</button>
+            <button type="button" class="btn-shared-curr-month hidden px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0">이번 달</button>
+          </div>
+          <button type="button" id="btnCopyCfpReport" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition whitespace-nowrap">
+            📋 리포트 전문 복사하기
+          </button>
+        </div>
       </div>
 
       <!-- Birth Budget Simulator Box -->
@@ -1090,7 +1068,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="space-y-2">
             <label class="block text-xs font-bold text-slate-700">금융 결제 텍스트 입력 (SMS / 카카오 알림톡)</label>
-            <textarea id="smsRawInput" rows="6" placeholder="[Web발신] [국민카드 1234] 05/18 14:22 미래산부인과 85,000원 일시불 승인" class="w-full rounded-xl border border-slate-200 p-3 text-xs font-mono leading-relaxed"></textarea>
+            <textarea id="smsRawInput" rows="6" placeholder="[Web발신] [국민카드 1234] 12/07 14:22 미래산부인과 85,000원 일시불 승인" class="w-full rounded-xl border border-slate-200 p-3 text-xs font-mono leading-relaxed"></textarea>
             <button type="button" id="btnParseSms" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
               ⚡ 텍스트 파싱 실행 (JSON 변환)
             </button>
@@ -1159,13 +1137,13 @@
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <h3 class="font-extrabold text-slate-900">2. REST API & Cloud Sync 엔드포인트</h3>
             <pre class="text-[11px] font-mono text-slate-700 whitespace-pre-wrap leading-relaxed">
-GET    /api/v1/dashboard?month=2025-05
+GET    /api/v1/dashboard?month=2026-12
 POST   /api/v1/transactions
 PUT    /api/v1/transactions/:id
 DELETE /api/v1/transactions/:id
 PUT    /api/v1/cards/reorder
 POST   /api/v1/sms-parser/parse
-GET    /api/v1/cfp-report?month=2025-05
+GET    /api/v1/cfp-report?month=2026-12
 
 [Firebase Firestore 실시간 연동]
 Collection: households
@@ -1176,7 +1154,7 @@ Document:   main_family (onSnapshot 실시간 구독)</pre>
             <h3 class="font-extrabold text-slate-900">3. React / Flutter UI 컴포넌트 트리</h3>
             <pre class="text-[11px] font-mono text-slate-700 whitespace-pre-wrap leading-relaxed">
 AppShell (Wide / Mobile Adaptive)
- ├── HeaderBrandBar (3D Logo + Profile Modal)
+ ├── HeaderBrandBar (3D Logo + Auto Rollover)
  ├── BudgetTrafficLightGrid (80%/100% Alert)
  ├── MonthlyCumulativeFlowView
  ├── MultiTransactionWorkspace
@@ -1234,8 +1212,8 @@ AppShell (Wide / Mobile Adaptive)
       <form id="profileEditForm" class="space-y-3 text-xs">
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block font-bold text-slate-600 mb-1">정산 기준 연월</label>
-            <input type="text" id="profMonthLabel" class="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold">
+            <label class="block font-bold text-slate-600 mb-1">정산 기준 연월 (YYYY-MM)</label>
+            <input type="month" id="profActiveYm" class="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold">
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">부부 호칭 (남편 / 아내)</label>
@@ -1661,6 +1639,42 @@ service cloud.firestore {
     let firestoreGetDocFn = null;
     let firestoreUnsubscribe = null;
 
+    // Date Helpers: Always return current local today's date (YYYY-MM-DD and YYYY-MM)
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getCurrentYearMonth() {
+      return getTodayDateString().slice(0, 7);
+    }
+
+    function formatYearMonthKorean(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || '';
+      const [y, m] = ym.split('-');
+      return `${y}년 ${Number(m)}월`;
+    }
+
+    function parseKoreanMonthLabelToYm(label) {
+      if (!label) return '';
+      const m = String(label).match(/(20\d{2})\s*년\s*(\d{1,2})\s*월/);
+      if (!m) return '';
+      return `${m[1]}-${String(m[2]).padStart(2, '0')}`;
+    }
+
+    function shiftYearMonth(ym, deltaMonths) {
+      const [yStr, mStr] = (ym || getCurrentYearMonth()).split('-');
+      const d = new Date(Number(yStr), Number(mStr) - 1 + deltaMonths, 1);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
+
+    const EXCLUDED_LEGACY_MONTHS = ['2025-01', '2025-02', '2025-03', '2025-04'];
+
     // 2. Default Categories (First & Second child have identical 5 default subcategories)
     const DEFAULT_CATEGORIES = {
       '고정지출': ['주거비/대출이자', '아파트 관리비', '통신/인터넷', '보장성 보험료', '정기구독'],
@@ -1673,7 +1687,9 @@ service cloud.firestore {
     let CATEGORY_MAP = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
 
     const INITIAL_PROFILE = {
-      monthLabel: '2026년 11월',
+      activeYm: getCurrentYearMonth(),
+      lastObservedRealYm: getCurrentYearMonth(),
+      monthLabel: formatYearMonthKorean(getCurrentYearMonth()),
       husband: '남편',
       wife: '아내',
       child1Name: '하준',
@@ -1736,7 +1752,7 @@ service cloud.firestore {
     let stateCards = JSON.parse(JSON.stringify(INITIAL_CARDS));
     let stateTransactions = JSON.parse(JSON.stringify(INITIAL_TRANSACTIONS));
     let stateMonthlyHistory = JSON.parse(JSON.stringify(INITIAL_MONTHLY_HISTORY));
-    let stateDeletedMonths = ['2025-01', '2025-02', '2025-03', '2025-04'];
+    let stateDeletedMonths = [...EXCLUDED_LEGACY_MONTHS];
     let stateBudgets = { ...INITIAL_BUDGETS };
     let stateRecurring = JSON.parse(JSON.stringify(INITIAL_RECURRING));
     let stateVouchers = JSON.parse(JSON.stringify(INITIAL_VOUCHERS));
@@ -1745,18 +1761,7 @@ service cloud.firestore {
     let monthlySubTrendMode = 'BABY';
     let monthlyChartOffset = 0;
     let monthlyChartWindowSize = 6;
-
-    function getTodayDateString() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function getCurrentYearMonth() {
-      return getTodayDateString().slice(0, 7);
-    }
+    let monthlyChartUserPaged = false;
     let draggedCardIndex = null;
     let selectedSwapCardIndex = null;
     let mobileFontScale = Number(localStorage.getItem('fp_mobile_font_scale')) || 1.0;
@@ -1796,16 +1801,26 @@ service cloud.firestore {
       box.textContent = msg;
       box.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    // Active Monthly Scope Helpers (Shared across Dashboard, Cards, Baby Tracker, CFP Report)
+    function getActiveDashboardYm() {
+      const ym = stateProfile.activeYm || parseKoreanMonthLabelToYm(stateProfile.monthLabel) || getCurrentYearMonth();
+      return /^\d{4}-\d{2}$/.test(ym) ? ym : getCurrentYearMonth();
+    }
+
+    function getActiveMonthTransactions() {
+      const activeYm = getActiveDashboardYm();
+      return (stateTransactions || []).filter(t => (t.date || '').startsWith(activeYm));
     }
 
     function sanitizeLegacyMonths() {
-      const legacyRemove = ['2025-01', '2025-02', '2025-03', '2025-04'];
-      legacyRemove.forEach(ym => {
+      EXCLUDED_LEGACY_MONTHS.forEach(ym => {
         if (!stateDeletedMonths.includes(ym)) stateDeletedMonths.push(ym);
       });
-      stateMonthlyHistory = (stateMonthlyHistory || []).filter(m => !legacyRemove.includes(m.month) && !stateDeletedMonths.includes(m.month));
-      // Migrate initial demo transactions (t1~t13) from 2025-05 to 2026-11 so 2026-11 appears first
+      stateMonthlyHistory = (stateMonthlyHistory || []).filter(m => m && m.month && !stateDeletedMonths.includes(m.month));
+      // Migrate legacy 2025-05 demo transactions to 2026-11
       const demoIds = new Set(['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12','t13']);
       (stateTransactions || []).forEach(t => {
         if (demoIds.has(t.id) && typeof t.date === 'string' && t.date.startsWith('2025-05-')) {
@@ -1813,9 +1828,6 @@ service cloud.firestore {
           if (typeof t.title === 'string') t.title = t.title.replace('5월', '11월');
         }
       });
-      if (stateProfile && stateProfile.monthLabel === '2025년 5월') {
-        stateProfile.monthLabel = '2026년 11월';
-      }
       // Normalize any expense transactions where owner is 첫째/둘째 or category is 첫째/둘째 so Baby Tracker stays 100% synced
       (stateTransactions || []).forEach(t => {
         if (t && t.type === 'EXPENSE') {
@@ -1828,6 +1840,84 @@ service cloud.firestore {
           }
         }
       });
+    }
+
+    // Automatic Monthly Rollover & Archiving:
+    // When calendar month advances (e.g., 2026-11 -> 2026-12), automatically archive previous month(s)
+    // into stateMonthlyHistory and switch Dashboard, Cards, Baby Tracker & CFP Report to the new month!
+    function ensureMonthlyRollover(options = {}) {
+      const { notify = false, saveAfter = false } = options;
+      sanitizeLegacyMonths();
+      const realCurrentYm = getCurrentYearMonth();
+      const recordedLastRealYm = stateProfile.lastObservedRealYm || parseKoreanMonthLabelToYm(stateProfile.monthLabel) || '2026-11';
+
+      // 1) Archive all past months (< realCurrentYm) that have transactions into stateMonthlyHistory
+      const pastMonthsMap = {};
+      (stateTransactions || []).forEach(t => {
+        const ym = (t.date || '').slice(0, 7);
+        if (!ym || ym >= realCurrentYm || stateDeletedMonths.includes(ym)) return;
+        if (!pastMonthsMap[ym]) {
+          pastMonthsMap[ym] = {
+            month: ym,
+            income: 0,
+            expense: 0,
+            card: 0,
+            first: 0,
+            second: 0,
+            memo: `${formatYearMonthKorean(ym)} 마감 누적 기록`
+          };
+        }
+        if (t.type === 'INCOME') {
+          pastMonthsMap[ym].income += t.amount;
+        } else {
+          pastMonthsMap[ym].expense += t.amount;
+          if (t.payMode === 'CARD') pastMonthsMap[ym].card += t.amount;
+          if (t.category === '첫째' || t.owner === '첫째') pastMonthsMap[ym].first += t.amount;
+          if (t.category === '둘째' || t.owner === '둘째') pastMonthsMap[ym].second += t.amount;
+        }
+      });
+
+      Object.keys(pastMonthsMap).forEach(ym => {
+        const idx = stateMonthlyHistory.findIndex(m => m.month === ym);
+        if (idx > -1) {
+          const existingMemo = stateMonthlyHistory[idx].memo;
+          stateMonthlyHistory[idx] = {
+            ...pastMonthsMap[ym],
+            memo: existingMemo && !existingMemo.includes('실시간 집계') ? existingMemo : pastMonthsMap[ym].memo
+          };
+        } else {
+          stateMonthlyHistory.push(pastMonthsMap[ym]);
+        }
+      });
+
+      // 2) Roll over active month if calendar month has changed
+      let rolledOver = false;
+      if (recordedLastRealYm < realCurrentYm) {
+        rolledOver = true;
+        stateProfile.activeYm = realCurrentYm;
+        stateProfile.lastObservedRealYm = realCurrentYm;
+        stateProfile.monthLabel = formatYearMonthKorean(realCurrentYm);
+      } else {
+        if (!stateProfile.lastObservedRealYm) stateProfile.lastObservedRealYm = realCurrentYm;
+        if (!stateProfile.activeYm) {
+          stateProfile.activeYm = realCurrentYm;
+          stateProfile.monthLabel = formatYearMonthKorean(realCurrentYm);
+        } else {
+          stateProfile.monthLabel = formatYearMonthKorean(stateProfile.activeYm);
+        }
+      }
+
+      if (rolledOver) {
+        const formDateEl = document.getElementById('formDate');
+        if (formDateEl) formDateEl.value = getTodayDateString();
+        const recMonthEl = document.getElementById('recurringTargetMonth');
+        if (recMonthEl) recMonthEl.value = realCurrentYm;
+        if (saveAfter) saveState();
+        if (notify) {
+          showToast(`📅 ${formatYearMonthKorean(realCurrentYm)}로 자동 전환되었습니다. 전달 데이터는 [월별 누적 흐름]에 보관됩니다.`);
+        }
+      }
+      return rolledOver;
     }
 
     function buildFullBackupPayload() {
@@ -1851,6 +1941,7 @@ service cloud.firestore {
     }
 
     function saveState() {
+      ensureMonthlyRollover({ notify: false, saveAfter: false });
       saveLocalStateOnly();
       if (!isApplyingRemoteUpdate) {
         pushStateToCloud(false);
@@ -1860,7 +1951,10 @@ service cloud.firestore {
     function loadState() {
       try {
         const raw = localStorage.getItem('fp_full_state_v3');
-        if (!raw) return;
+        if (!raw) {
+          ensureMonthlyRollover({ notify: false, saveAfter: false });
+          return;
+        }
         const data = JSON.parse(raw);
         if (data.profile) stateProfile = { ...INITIAL_PROFILE, ...data.profile };
         if (Array.isArray(data.cards) && data.cards.length) stateCards = data.cards;
@@ -1868,11 +1962,11 @@ service cloud.firestore {
         if (Array.isArray(data.monthlyHistory)) stateMonthlyHistory = data.monthlyHistory;
         if (Array.isArray(data.deletedMonths)) stateDeletedMonths = data.deletedMonths;
         if (data.budgets) stateBudgets = { ...INITIAL_BUDGETS, ...data.budgets };
-        sanitizeLegacyMonths();
         if (Array.isArray(data.recurring)) stateRecurring = data.recurring;
         if (Array.isArray(data.vouchers)) stateVouchers = data.vouchers;
         if (data.categories) CATEGORY_MAP = data.categories;
       } catch (e) {}
+      ensureMonthlyRollover({ notify: false, saveAfter: false });
     }
 
     // Cloud Sync Functions (Official Firebase v10 Firestore SDK onSnapshot + REST/localStorage Fallback)
@@ -1890,7 +1984,7 @@ service cloud.firestore {
       if (!badge || !dot || !txt) return;
       txt.textContent = labelText;
       if (status === 'SYNCED') {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1.5';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1.5 whitespace-nowrap';
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500 cloud-dot-pulse';
         if (banner && bannerTitle && bannerDesc) {
           banner.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1';
@@ -1898,10 +1992,10 @@ service cloud.firestore {
           bannerDesc.textContent = '어느 기기에서든 수입·지출·카드·아기 지출을 수정하면 1초 이내에 다른 가족 기기에 자동 반영됩니다.';
         }
       } else if (status === 'SAVING') {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 transition flex items-center gap-1.5';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 transition flex items-center gap-1.5 whitespace-nowrap';
         dot.className = 'w-2 h-2 rounded-full bg-indigo-500 animate-ping';
       } else if (status === 'PERMISSION_DENIED') {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5 whitespace-nowrap';
         dot.className = 'w-2 h-2 rounded-full bg-rose-500';
         if (banner && bannerTitle && bannerDesc) {
           banner.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950 space-y-1';
@@ -1909,7 +2003,7 @@ service cloud.firestore {
           bannerDesc.textContent = '데이터베이스는 생성되었으나 읽기/쓰기 권한이 잠겨 있습니다. 아래 [Firestore 규칙 탭 바로 열기]에서 allow read, write: if true; 로 게시해 주세요.';
         }
       } else {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1.5';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1.5 whitespace-nowrap';
         dot.className = 'w-2 h-2 rounded-full bg-amber-500';
       }
     }
@@ -1921,7 +2015,6 @@ service cloud.firestore {
       const payloadStr = JSON.stringify(buildFullBackupPayload());
       updateCloudBadgeUI('SAVING', '클라우드 실시간 저장 중...');
 
-      // 1) Primary: Official Firebase v10 Firestore SDK setDoc on households/main_family
       if (firestoreDocRef && firestoreSetDocFn) {
         try {
           await firestoreSetDocFn(firestoreDocRef, {
@@ -1942,7 +2035,6 @@ service cloud.firestore {
         }
       }
 
-      // 2) Fallback: Firestore REST API
       if (!cloudApiReady && !forceTry) return false;
       try {
         const res = await fetch(getFirestoreRestUrl(), {
@@ -1977,24 +2069,28 @@ service cloud.firestore {
       }
     }
 
-    function applyCloudPayloadString(payloadStr, remoteTs, remoteClient) {
+    function applyCloudPayloadString(payloadStr, remoteTs, remoteClient, forceApply = false) {
       if (!payloadStr) return;
-      if (remoteClient === DEVICE_CLIENT_ID && remoteTs <= lastCloudTimestamp) return;
-      if (remoteTs > 0 && remoteTs <= lastCloudTimestamp) return;
+      if (!forceApply) {
+        if (remoteClient === DEVICE_CLIENT_ID && remoteTs <= lastCloudTimestamp) return;
+        if (remoteTs > 0 && remoteTs <= lastCloudTimestamp) return;
+      }
+      let didRollover = false;
       try {
         const data = JSON.parse(payloadStr);
         isApplyingRemoteUpdate = true;
-        lastCloudTimestamp = remoteTs || Date.now();
+        lastCloudTimestamp = Math.max(lastCloudTimestamp, remoteTs || Date.now());
         if (data.profile) stateProfile = { ...INITIAL_PROFILE, ...data.profile };
         if (Array.isArray(data.cards)) stateCards = data.cards;
         if (Array.isArray(data.transactions)) stateTransactions = data.transactions;
         if (Array.isArray(data.monthlyHistory)) stateMonthlyHistory = data.monthlyHistory;
         if (Array.isArray(data.deletedMonths)) stateDeletedMonths = data.deletedMonths;
         if (data.budgets) stateBudgets = { ...INITIAL_BUDGETS, ...data.budgets };
-        sanitizeLegacyMonths();
         if (Array.isArray(data.recurring)) stateRecurring = data.recurring;
         if (Array.isArray(data.vouchers)) stateVouchers = data.vouchers;
         if (data.categories) CATEGORY_MAP = data.categories;
+
+        didRollover = ensureMonthlyRollover({ notify: true, saveAfter: false });
         saveLocalStateOnly();
         renderAll();
         updateCloudBadgeUI('SYNCED', '실시간 클라우드 연동됨');
@@ -2002,10 +2098,12 @@ service cloud.firestore {
       } finally {
         isApplyingRemoteUpdate = false;
       }
+      if (didRollover) {
+        pushStateToCloud(false);
+      }
     }
 
-    async function pullStateFromCloudRest(seedIfNotFound = false) {
-      // 1) Try official SDK getDoc first if initialized
+    async function pullStateFromCloudRest(seedIfNotFound = false, forceApply = false) {
       if (firestoreDocRef && firestoreGetDocFn) {
         try {
           const snap = await firestoreGetDocFn(firestoreDocRef);
@@ -2014,7 +2112,7 @@ service cloud.firestore {
           if (snap.exists()) {
             const d = snap.data();
             if (d && d.payloadJson) {
-              applyCloudPayloadString(d.payloadJson, Number(d.updatedAt || 0), d.updatedBy || '');
+              applyCloudPayloadString(d.payloadJson, Number(d.updatedAt || 0), d.updatedBy || '', forceApply);
             }
             updateCloudBadgeUI('SYNCED', '실시간 클라우드 연동됨');
             return true;
@@ -2030,7 +2128,6 @@ service cloud.firestore {
         }
       }
 
-      // 2) Fallback REST pull
       try {
         const res = await fetch(getFirestoreRestUrl());
         if (res.ok) {
@@ -2040,7 +2137,7 @@ service cloud.firestore {
           if (json.fields && json.fields.payloadJson && json.fields.payloadJson.stringValue) {
             const rTs = Number((json.fields.updatedAt && json.fields.updatedAt.integerValue) || 0);
             const rBy = (json.fields.updatedBy && json.fields.updatedBy.stringValue) || '';
-            applyCloudPayloadString(json.fields.payloadJson.stringValue, rTs, rBy);
+            applyCloudPayloadString(json.fields.payloadJson.stringValue, rTs, rBy, forceApply);
           } else {
             updateCloudBadgeUI('SYNCED', '실시간 클라우드 연동됨');
           }
@@ -2075,18 +2172,16 @@ service cloud.firestore {
         firestoreSetDocFn = setDoc;
         firestoreGetDocFn = getDoc;
 
-        // Initial check or seed households/main_family
         const initialSnap = await getDoc(firestoreDocRef);
         if (!initialSnap.exists()) {
           await pushStateToCloud(true);
         } else {
           const d = initialSnap.data();
           if (d && d.payloadJson) {
-            applyCloudPayloadString(d.payloadJson, Number(d.updatedAt || 0), d.updatedBy || '');
+            applyCloudPayloadString(d.payloadJson, Number(d.updatedAt || 0), d.updatedBy || '', true);
           }
         }
 
-        // Real-time onSnapshot subscription on households/main_family
         if (firestoreUnsubscribe) firestoreUnsubscribe();
         firestoreUnsubscribe = onSnapshot(
           firestoreDocRef,
@@ -2096,7 +2191,7 @@ service cloud.firestore {
             if (snapshot.exists()) {
               const data = snapshot.data();
               if (data && data.payloadJson) {
-                applyCloudPayloadString(data.payloadJson, Number(data.updatedAt || 0), data.updatedBy || '');
+                applyCloudPayloadString(data.payloadJson, Number(data.updatedAt || 0), data.updatedBy || '', false);
               }
             }
             updateCloudBadgeUI('SYNCED', '실시간 클라우드 연동됨');
@@ -2106,16 +2201,15 @@ service cloud.firestore {
               cloudPermissionDenied = true;
               updateCloudBadgeUI('PERMISSION_DENIED', '🔒 규칙(Rules) 허용 필요 (클릭하여 확인)');
             } else {
-              pullStateFromCloudRest(true);
+              pullStateFromCloudRest(true, true);
             }
           }
         );
       } catch (sdkErr) {
-        // Graceful fallback to REST polling if SDK fails or rules aren't open yet
-        const ok = await pullStateFromCloudRest(true);
+        const ok = await pullStateFromCloudRest(true, true);
         if (ok && !cloudPollTimer) {
           cloudPollTimer = setInterval(() => {
-            if (cloudApiReady && !document.hidden) pullStateFromCloudRest(false);
+            if (cloudApiReady && !document.hidden) pullStateFromCloudRest(false, false);
           }, 5000);
         }
       }
@@ -2123,6 +2217,9 @@ service cloud.firestore {
 
     // Tab Navigation
     function switchTab(tabId) {
+      if (ensureMonthlyRollover({ notify: true, saveAfter: true })) {
+        renderAll();
+      }
       if (tabId === 'transactions') {
         const fd = document.getElementById('formDate');
         if (fd) fd.value = getTodayDateString();
@@ -2158,7 +2255,41 @@ service cloud.firestore {
 
     // Render Header & Dynamic Selects
     function renderHeaderProfile() {
-      document.getElementById('headerMonthBadge').textContent = stateProfile.monthLabel;
+      const activeYm = getActiveDashboardYm();
+      const realCurrentYm = getCurrentYearMonth();
+      const koreanLabel = formatYearMonthKorean(activeYm);
+      stateProfile.monthLabel = koreanLabel;
+
+      const mBadge = document.getElementById('headerMonthBadge');
+      if (mBadge) mBadge.textContent = koreanLabel;
+
+      const dashLabel = document.getElementById('dashActiveMonthLabel');
+      if (dashLabel) dashLabel.textContent = koreanLabel;
+
+      const cardsBadge = document.getElementById('cardsMonthBadge');
+      if (cardsBadge) cardsBadge.textContent = koreanLabel;
+
+      const babyBadge = document.getElementById('babyMonthBadge');
+      if (babyBadge) babyBadge.textContent = koreanLabel;
+
+      const cfpBadge = document.getElementById('cfpMonthBadge');
+      if (cfpBadge) cfpBadge.textContent = koreanLabel;
+
+      const noticeBanner = document.getElementById('pastMonthNoticeBanner');
+      const noticeText = document.getElementById('pastMonthNoticeText');
+      const sharedCurrBtns = document.querySelectorAll('.btn-shared-curr-month');
+
+      if (activeYm !== realCurrentYm) {
+        sharedCurrBtns.forEach(b => b.classList.remove('hidden'));
+        if (noticeBanner) noticeBanner.classList.remove('hidden');
+        if (noticeText) {
+          noticeText.textContent = `📌 현재 [${koreanLabel}] 과거 월 정산 내역을 조회 중입니다. (이번 달: ${formatYearMonthKorean(realCurrentYm)})`;
+        }
+      } else {
+        sharedCurrBtns.forEach(b => b.classList.add('hidden'));
+        if (noticeBanner) noticeBanner.classList.add('hidden');
+      }
+
       const ddayPart = stateProfile.child2Dday && stateProfile.child2Dday.trim()
         ? `${stateProfile.child2Weeks}, ${stateProfile.child2Dday.trim()}`
         : `${stateProfile.child2Weeks}`;
@@ -2170,7 +2301,7 @@ service cloud.firestore {
       document.getElementById('secondChildTrackerTitle').textContent =
         `👶 둘째 ${stateProfile.child2Name} (${stateProfile.child2Weeks}) 지출 트래커`;
       document.getElementById('cfpFamilySubtitle').textContent =
-        `${stateProfile.husband}·${stateProfile.wife} 맞벌이 및 첫째 ${stateProfile.child1Name}(${stateProfile.child1Age}) · 둘째 ${stateProfile.child2Name}(${stateProfile.child2Weeks}) 기준 실시간 진단`;
+        `[${koreanLabel}] ${stateProfile.husband}·${stateProfile.wife} 맞벌이 및 첫째 ${stateProfile.child1Name}(${stateProfile.child1Age}) · 둘째 ${stateProfile.child2Name}(${stateProfile.child2Weeks}) 기준 실시간 진단`;
     }
 
     function populateDynamicFormSelects() {
@@ -2213,7 +2344,23 @@ service cloud.firestore {
         updateSubcategorySelect('editTxCategory', 'editTxSubcategory');
       }
 
-      // Filter dropdowns
+      // Filter Month dropdown on Transactions tab
+      const fMonth = document.getElementById('filterTxMonth');
+      if (fMonth) {
+        const prev = fMonth.value || 'ALL';
+        const realYm = getCurrentYearMonth();
+        const ymSet = new Set([realYm]);
+        stateTransactions.forEach(t => {
+          const ym = (t.date || '').slice(0, 7);
+          if (ym) ymSet.add(ym);
+        });
+        const sortedYms = Array.from(ymSet).sort((a, b) => b.localeCompare(a));
+        fMonth.innerHTML = `<option value="ALL">전체 연월</option>` +
+          sortedYms.map(ym => `<option value="${ym}">${ym === realYm ? `${ym} (이번 달)` : ym}</option>`).join('');
+        if (Array.from(fMonth.options).some(o => o.value === prev)) fMonth.value = prev;
+      }
+
+      // Filter Method & Category dropdowns
       const fMethod = document.getElementById('filterTxMethod');
       if (fMethod) {
         const prev = fMethod.value;
@@ -2264,7 +2411,6 @@ service cloud.firestore {
       const ownerVal = ownerEl.value;
 
       if (ownerVal === '첫째' || ownerVal === '둘째') {
-        // Ensure Expense mode is active when selecting 첫째 or 둘째 so baby categories are available
         if (isMainForm && currentFormType === 'INCOME') {
           currentFormType = 'EXPENSE';
           document.getElementById('btnFormTypeExpense').className = 'py-2 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs transition';
@@ -2283,7 +2429,6 @@ service cloud.firestore {
           updateSubcategorySelect(catSelectId, subSelectId);
         }
       } else {
-        // If changing away from 첫째/둘째 to 남편/아내/가족공통 while category was still 첫째/둘째
         if (catEl.value === '첫째' || catEl.value === '둘째') {
           const fallbackCat = (ownerVal === '남편' || ownerVal === '아내') ? '부부 개인' : '변동지출';
           if (Array.from(catEl.options).some(o => o.value === fallbackCat)) {
@@ -2305,10 +2450,11 @@ service cloud.firestore {
       updateSubcategorySelect(catSelectId, subSelectId);
     }
 
-    // Dashboard Rendering
+    // Dashboard Rendering (Scoped strictly to Active Month!)
     function renderDashboard() {
-      const incomes = stateTransactions.filter(t => t.type === 'INCOME');
-      const expenses = stateTransactions.filter(t => t.type === 'EXPENSE');
+      const monthTxs = getActiveMonthTransactions();
+      const incomes = monthTxs.filter(t => t.type === 'INCOME');
+      const expenses = monthTxs.filter(t => t.type === 'EXPENSE');
 
       const totalIncome = incomes.reduce((s, t) => s + t.amount, 0);
       const husbandInc = incomes.filter(t => t.owner === '남편').reduce((s, t) => s + t.amount, 0);
@@ -2390,9 +2536,20 @@ service cloud.firestore {
         </div>
       `;
 
-      // Recent 6 rows
-      const sorted = [...stateTransactions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-      document.getElementById('dashboardRecentList').innerHTML = sorted.map(t => buildTransactionRowHtml(t)).join('');
+      // Recent 6 rows for Active Month
+      const sorted = [...monthTxs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+      const recentEl = document.getElementById('dashboardRecentList');
+      if (sorted.length === 0) {
+        recentEl.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-6 px-3 text-center text-xs text-slate-500">
+              <strong>${formatYearMonthKorean(getActiveDashboardYm())}</strong>에 아직 등록된 내역이 없습니다. [✍️ 내역/등록] 탭에서 첫 내역을 입력하거나 고정내역을 일괄 등록해 보세요!
+            </td>
+          </tr>
+        `;
+      } else {
+        recentEl.innerHTML = sorted.map(t => buildTransactionRowHtml(t)).join('');
+      }
 
       renderDashboardCharts(expenses, cardExp, cashExp);
     }
@@ -2450,7 +2607,7 @@ service cloud.firestore {
         });
       }
 
-      // 2. 지출 카테고리의 세부 항목별 원그래프 (주거비/대출이자, 통신/인터넷, 식비/장보기 등)
+      // 2. 지출 카테고리의 세부 항목별 원그래프
       const subMap = {};
       expenses.forEach(t => {
         const subName = (t.subcategory || t.category || '기타').trim();
@@ -2556,12 +2713,14 @@ service cloud.firestore {
 
     // Full Transactions Tab
     function renderTransactionsTab() {
+      const fMonth = document.getElementById('filterTxMonth') ? document.getElementById('filterTxMonth').value : 'ALL';
       const fType = document.getElementById('filterTxType').value;
       const fMethod = document.getElementById('filterTxMethod').value;
       const fCat = document.getElementById('filterTxCategory').value;
       const fSearch = (document.getElementById('filterTxSearch').value || '').trim().toLowerCase();
 
       const filtered = stateTransactions.filter(t => {
+        if (fMonth !== 'ALL' && !(t.date || '').startsWith(fMonth)) return false;
         if (fType !== 'ALL' && t.type !== fType) return false;
         if (fMethod === 'CASH' && t.payMode !== 'CASH') return false;
         if (fMethod !== 'ALL' && fMethod !== 'CASH' && t.methodName !== fMethod) return false;
@@ -2573,7 +2732,6 @@ service cloud.firestore {
       document.getElementById('txFilterCountText').textContent = `조건 일치 내역: 총 ${filtered.length}건`;
       document.getElementById('txFullTableBody').innerHTML = filtered.map(t => buildTransactionRowHtml(t)).join('');
 
-      // Recurring summary (clean single-line layout; payment method is managed only in ⚙️ 정기항목 편집 modal)
       const recBox = document.getElementById('recurringSummaryList');
       if (recBox) {
         recBox.innerHTML = stateRecurring.map(r => `
@@ -2585,7 +2743,7 @@ service cloud.firestore {
       }
     }
 
-    // Monthly Cumulative Tab
+    // Monthly Cumulative Tab (Preserves archived previous months + active current month)
     function getMergedMonthlyDataset() {
       sanitizeLegacyMonths();
       const map = {};
@@ -2595,12 +2753,22 @@ service cloud.firestore {
         }
       });
 
-      // Aggregate live transactions by YYYY-MM
+      const realCurrentYm = getCurrentYearMonth();
       const txByMonth = {};
       stateTransactions.forEach(t => {
         const ym = (t.date || '').slice(0, 7);
         if (!ym || stateDeletedMonths.includes(ym)) return;
-        if (!txByMonth[ym]) txByMonth[ym] = { month: ym, income: 0, expense: 0, card: 0, first: 0, second: 0, memo: '가계부 실시간 집계' };
+        if (!txByMonth[ym]) {
+          txByMonth[ym] = {
+            month: ym,
+            income: 0,
+            expense: 0,
+            card: 0,
+            first: 0,
+            second: 0,
+            memo: ym < realCurrentYm ? `${formatYearMonthKorean(ym)} 마감 누적 기록` : `${formatYearMonthKorean(ym)} 실시간 집계`
+          };
+        }
         if (t.type === 'INCOME') txByMonth[ym].income += t.amount;
         else {
           txByMonth[ym].expense += t.amount;
@@ -2613,13 +2781,21 @@ service cloud.firestore {
       Object.keys(txByMonth).forEach(ym => {
         if (!map[ym]) map[ym] = txByMonth[ym];
         else {
-          map[ym] = { ...txByMonth[ym], memo: map[ym].memo || '가계부 실시간 집계' };
+          map[ym] = { ...txByMonth[ym], memo: map[ym].memo || txByMonth[ym].memo };
         }
       });
 
-      // Ensure 2026-11 is present as the starting baseline if nothing exists and it wasn't explicitly deleted
-      if (Object.keys(map).length === 0 && !stateDeletedMonths.includes('2026-11')) {
-        map['2026-11'] = { month: '2026-11', income: 0, expense: 0, card: 0, first: 0, second: 0, memo: '2026년 11월 시작' };
+      // Include current calendar month row even if 0 transactions yet
+      if (!map[realCurrentYm] && !stateDeletedMonths.includes(realCurrentYm)) {
+        map[realCurrentYm] = {
+          month: realCurrentYm,
+          income: 0,
+          expense: 0,
+          card: 0,
+          first: 0,
+          second: 0,
+          memo: `${formatYearMonthKorean(realCurrentYm)} 진행 중`
+        };
       }
 
       return Object.values(map).sort((a, b) => a.month.localeCompare(b.month));
@@ -2659,13 +2835,18 @@ service cloud.firestore {
       document.getElementById('cumTotalBaby').textContent = formatKRW(sumBaby);
       document.getElementById('cumBabyAvg').textContent = `월평균 ${formatKRW(Math.round(sumBaby / count))}`;
 
+      const realCurrentYm = getCurrentYearMonth();
       const tbody = document.getElementById('monthlyHistoryTableBody');
       tbody.innerHTML = rows.map(r => {
         const sav = r.income - r.expense;
         const rate = r.income > 0 ? Math.round((sav / r.income) * 100) : 0;
+        const isCurrent = r.month === realCurrentYm;
+        const monthTag = isCurrent
+          ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">이번 달</span>`
+          : `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">누적보관</span>`;
         return `
           <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">${r.month}</td>
+            <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">${r.month}${monthTag}</td>
             <td class="py-2.5 px-3 text-right font-bold text-emerald-700 whitespace-nowrap">${formatKRW(r.income)}</td>
             <td class="py-2.5 px-3 text-right font-bold text-rose-600 whitespace-nowrap">${formatKRW(r.expense)}</td>
             <td class="py-2.5 px-3 text-right font-extrabold text-indigo-700 whitespace-nowrap">${formatKRW(sav)} (${rate}%)</td>
@@ -2686,6 +2867,9 @@ service cloud.firestore {
       const totalMonths = rows.length;
       const winSize = monthlyChartWindowSize === 'ALL' ? Math.max(1, totalMonths) : Number(monthlyChartWindowSize) || 6;
       const maxOffset = Math.max(0, totalMonths - winSize);
+      if (!monthlyChartUserPaged) {
+        monthlyChartOffset = maxOffset;
+      }
       if (monthlyChartOffset > maxOffset) monthlyChartOffset = maxOffset;
       if (monthlyChartOffset < 0) monthlyChartOffset = 0;
 
@@ -2710,7 +2894,6 @@ service cloud.firestore {
       if (prevBtn) prevBtn.disabled = monthlyChartOffset <= 0;
       if (nextBtn) nextBtn.disabled = monthlyChartOffset >= maxOffset;
 
-      // Charts
       const labels = chartRows.map(r => r.month);
       const ctx1 = document.getElementById('monthlyFlowChartCanvas');
       if (ctx1) {
@@ -2753,9 +2936,11 @@ service cloud.firestore {
       }
     }
 
-    // Cards & Performance Tracker Tab (Drag & Drop + Click Swap + Left/Right Move)
+    // Cards & Performance Tracker Tab (Scoped to Active Month!)
     function renderCardsTab() {
-      const expenses = stateTransactions.filter(t => t.type === 'EXPENSE' && t.payMode === 'CARD');
+      const activeYm = getActiveDashboardYm();
+      const koreanLabel = formatYearMonthKorean(activeYm);
+      const expenses = getActiveMonthTransactions().filter(t => t.type === 'EXPENSE' && t.payMode === 'CARD');
       const grid = document.getElementById('cardTrackerGrid');
 
       grid.innerHTML = stateCards.map((c, idx) => {
@@ -2788,7 +2973,7 @@ service cloud.firestore {
 
             <div class="flex items-baseline justify-between">
               <div>
-                <span class="text-[11px] text-slate-400">이번 달 사용액</span>
+                <span class="text-[11px] text-slate-400">${koreanLabel} 사용액</span>
                 <div class="text-lg font-extrabold text-slate-900">${formatKRW(spent)}</div>
               </div>
               <div class="text-right">
@@ -2802,13 +2987,12 @@ service cloud.firestore {
             </div>
 
             <div class="text-[11px] font-semibold ${remain === 0 ? 'text-emerald-700' : 'text-amber-700'}">
-              ${remain === 0 ? '✅ 전월 실적 목표 달성 완료! 추가 지출은 다른 실적이 부족한 카드로 분산하세요.' : `⚡ 실적 달성까지 ${formatKRW(remain)} 남았습니다.`}
+              ${remain === 0 ? `✅ ${koreanLabel} 실적 목표 달성 완료! 추가 지출은 다른 실적이 부족한 카드로 분산하세요.` : `⚡ ${koreanLabel} 실적 달성까지 ${formatKRW(remain)} 남았습니다.`}
             </div>
           </div>
         `;
       }).join('');
 
-      // Attach drag events to cards
       document.querySelectorAll('#cardTrackerGrid .card-item').forEach(el => {
         el.addEventListener('dragstart', e => {
           draggedCardIndex = Number(el.getAttribute('data-card-index'));
@@ -2835,11 +3019,11 @@ service cloud.firestore {
         });
       });
 
-      // Render Vouchers
+      // Render Vouchers (Cumulative across all months since vouchers are multi-month grants)
       const vGrid = document.getElementById('voucherTrackerGrid');
       vGrid.innerHTML = stateVouchers.map(v => {
         const linkedTxUsed = stateTransactions
-          .filter(t => t.type === 'EXPENSE' && (t.methodName === v.linkMethod || (v.linkMethod === '현금' && t.payMode === 'CASH' && t.category === '둘째')))
+          .filter(t => t.type === 'EXPENSE' && (t.methodName === v.linkMethod || (v.linkMethod === '현금' && t.payMode === 'CASH' && (t.category === '둘째' || t.owner === '둘째'))))
           .reduce((s, t) => s + t.amount, 0);
         const totalUsed = (v.manualUsed || 0) + linkedTxUsed;
         const remain = Math.max(0, v.grant - totalUsed);
@@ -2861,7 +3045,7 @@ service cloud.firestore {
             <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
               <div class="bg-amber-500 h-full rounded-full" style="width:${Math.min(100, pct)}%"></div>
             </div>
-            <div class="text-[10px] text-slate-500">기사용 ${formatKRW(v.manualUsed)} + 가계부 연동 차감 ${formatKRW(linkedTxUsed)} (${pct}% 소진)</div>
+            <div class="text-[10px] text-slate-500">기사용 ${formatKRW(v.manualUsed)} + 가계부 누적 차감 ${formatKRW(linkedTxUsed)} (${pct}% 소진)</div>
           </div>
         `;
       }).join('');
@@ -2896,14 +3080,15 @@ service cloud.firestore {
       renderAll();
     };
 
-    // Baby Expense Tracker Tab (Inline Editable Subcategory Cards for First & Second Child)
+    // Baby Expense Tracker Tab (Scoped to Active Month!)
     function renderBabyTrackerTab() {
       renderSingleChildTracker('첫째', 'firstChildTotalAmount', 'firstChildSubGrid', 'firstChildTxTable', 'sky');
       renderSingleChildTracker('둘째', 'secondChildTotalAmount', 'secondChildSubGrid', 'secondChildTxTable', 'amber');
     }
 
     function renderSingleChildTracker(catKey, totalElId, gridElId, tableElId, colorTheme) {
-      const txs = stateTransactions.filter(t => t.type === 'EXPENSE' && (t.category === catKey || t.owner === catKey)).sort((a, b) => b.date.localeCompare(a.date));
+      const monthTxs = getActiveMonthTransactions();
+      const txs = monthTxs.filter(t => t.type === 'EXPENSE' && (t.category === catKey || t.owner === catKey)).sort((a, b) => b.date.localeCompare(a.date));
       const total = txs.reduce((s, t) => s + t.amount, 0);
       document.getElementById(totalElId).textContent = formatKRW(total);
 
@@ -2950,19 +3135,23 @@ service cloud.firestore {
       gridEl.innerHTML = cardsHtml + addCardHtml;
 
       const tbody = document.getElementById(tableElId);
-      tbody.innerHTML = txs.map(t => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-2 px-2 text-slate-500">${t.date}</td>
-          <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-[11px]">${t.subcategory}</span></td>
-          <td class="py-2 px-2 font-semibold text-slate-900">${t.title}</td>
-          <td class="py-2 px-2 text-slate-600">${t.methodName}</td>
-          <td class="py-2 px-2 text-right font-extrabold text-rose-600">${formatKRW(t.amount)}</td>
-          <td class="py-2 px-2 text-right whitespace-nowrap">
-            <button type="button" onclick="openEditTxModal('${t.id}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-indigo-50 text-indigo-700 font-bold mr-1">✏️</button>
-            <button type="button" onclick="deleteTransaction('${t.id}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-rose-50 text-rose-600 font-bold">✕</button>
-          </td>
-        </tr>
-      `).join('');
+      if (txs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-4 px-2 text-center text-xs text-slate-400">${formatYearMonthKorean(getActiveDashboardYm())} 등록된 내역이 없습니다.</td></tr>`;
+      } else {
+        tbody.innerHTML = txs.map(t => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-2 text-slate-500">${t.date}</td>
+            <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-[11px]">${t.subcategory}</span></td>
+            <td class="py-2 px-2 font-semibold text-slate-900">${t.title}</td>
+            <td class="py-2 px-2 text-slate-600">${t.methodName}</td>
+            <td class="py-2 px-2 text-right font-extrabold text-rose-600">${formatKRW(t.amount)}</td>
+            <td class="py-2 px-2 text-right whitespace-nowrap">
+              <button type="button" onclick="openEditTxModal('${t.id}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-indigo-50 text-indigo-700 font-bold mr-1">✏️</button>
+              <button type="button" onclick="deleteTransaction('${t.id}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-rose-50 text-rose-600 font-bold">✕</button>
+            </td>
+          </tr>
+        `).join('');
+      }
     }
 
     window.openInlineSubEdit = function(catKey, idx) {
@@ -3019,10 +3208,14 @@ service cloud.firestore {
       showToast(`'${val}' 세부 항목이 추가되었습니다.`);
     };
 
-    // CFP Monthly Financial Advisor Report
+    // CFP Monthly Financial Advisor Report (Scoped to Active Month + Previous Month Comparison!)
     function renderCfpReportTab() {
-      const incomes = stateTransactions.filter(t => t.type === 'INCOME');
-      const expenses = stateTransactions.filter(t => t.type === 'EXPENSE');
+      const activeYm = getActiveDashboardYm();
+      const prevYm = shiftYearMonth(activeYm, -1);
+      const koreanLabel = formatYearMonthKorean(activeYm);
+      const monthTxs = getActiveMonthTransactions();
+      const incomes = monthTxs.filter(t => t.type === 'INCOME');
+      const expenses = monthTxs.filter(t => t.type === 'EXPENSE');
 
       const totalInc = incomes.reduce((s, t) => s + t.amount, 0);
       const totalExp = expenses.reduce((s, t) => s + t.amount, 0);
@@ -3033,6 +3226,14 @@ service cloud.firestore {
       const secondExp = expenses.filter(t => t.category === '둘째' || t.owner === '둘째').reduce((s, t) => s + t.amount, 0);
       const govSupport = incomes.filter(t => t.owner === '정부지원금').reduce((s, t) => s + t.amount, 0);
 
+      const allMonthlyRows = getMergedMonthlyDataset();
+      const prevRecord = allMonthlyRows.find(r => r.month === prevYm);
+      const prevSummaryHtml = prevRecord
+        ? `<div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-[11px] text-indigo-950">
+            📌 <strong>직전 달(${formatYearMonthKorean(prevYm)}) 누적 마감 기록:</strong> 총수입 ${formatKRW(prevRecord.income)} · 총지출 ${formatKRW(prevRecord.expense)} · 순저축 ${formatKRW(prevRecord.income - prevRecord.expense)} (첫째 ${formatKRW(prevRecord.first)} / 둘째 ${formatKRW(prevRecord.second)})
+           </div>`
+        : '';
+
       const targetBirthBudget = parseCommaNumber(document.getElementById('cfpTargetBirthBudget').value) || stateProfile.targetBirthBudget || 4500000;
       const remainBirthBudget = Math.max(0, targetBirthBudget - secondExp);
       const monthlyNeedForBirth = Math.round(remainBirthBudget / 4);
@@ -3040,17 +3241,18 @@ service cloud.firestore {
       const container = document.getElementById('cfpReportContainer');
       container.innerHTML = `
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2.5">
-          <h3 class="text-sm font-extrabold text-indigo-700">1. 수입/지출 건전성 평가 (맞벌이 현금흐름 진단)</h3>
+          <h3 class="text-sm font-extrabold text-indigo-700">1. [${koreanLabel}] 수입/지출 건전성 평가 (맞벌이 현금흐름 진단)</h3>
           <p class="text-xs text-slate-700 leading-relaxed">
-            이번 달 부부 합산 총수입은 <strong>${formatKRW(totalInc)}</strong>이며, 총지출은 <strong>${formatKRW(totalExp)}</strong>로 순저축액 <strong>${formatKRW(netSavings)} (저축률 ${savingsRate}%)</strong>을 기록했습니다.
+            ${koreanLabel} 부부 합산 총수입은 <strong>${formatKRW(totalInc)}</strong>이며, 총지출은 <strong>${formatKRW(totalExp)}</strong>로 순저축액 <strong>${formatKRW(netSavings)} (저축률 ${savingsRate}%)</strong>을 기록했습니다.
           </p>
           <p class="text-xs text-slate-600 leading-relaxed">
             특히 정부지원금(${formatKRW(govSupport)}) 대비 첫째(${stateProfile.child1Name}) 직접 양육비는 <strong>${formatKRW(firstExp)}</strong>로, 부모급여·아동수당 범위 안에서 안정적으로 방어되고 있습니다.
           </p>
+          ${prevSummaryHtml}
         </div>
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2.5">
-          <h3 class="text-sm font-extrabold text-indigo-700">2. 카드별 소비 패턴 점검 및 실적 리밸런싱</h3>
+          <h3 class="text-sm font-extrabold text-indigo-700">2. [${koreanLabel}] 카드별 소비 패턴 점검 및 실적 리밸런싱</h3>
           <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
             ${stateCards.map(c => {
               const sp = expenses.filter(t => t.payMode === 'CARD' && t.methodName === c.name).reduce((s, t) => s + t.amount, 0);
@@ -3063,7 +3265,7 @@ service cloud.firestore {
         <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs space-y-2.5">
           <h3 class="text-sm font-extrabold text-amber-800">3. 둘째(${stateProfile.child2Name}) 출산 준비 예산 & 물려주기 절감 플랜</h3>
           <p class="text-xs text-slate-700 leading-relaxed">
-            출산·조리원·신생아 용품 목표 예산 <strong>${formatKRW(targetBirthBudget)}</strong> 중 이번 달 <strong>${formatKRW(secondExp)}</strong>이 집행되었습니다. 남은 4개월간 매월 <strong>${formatKRW(monthlyNeedForBirth)}</strong>씩 별도 출산 파킹통장에 예치하면 목돈 부담 없이 출산 직후 비용을 100% 충당할 수 있습니다.
+            출산·조리원·신생아 용품 목표 예산 <strong>${formatKRW(targetBirthBudget)}</strong> 중 ${koreanLabel} <strong>${formatKRW(secondExp)}</strong>이 집행되었습니다. 남은 4개월간 매월 <strong>${formatKRW(monthlyNeedForBirth)}</strong>씩 별도 출산 파킹통장에 예치하면 목돈 부담 없이 출산 직후 비용을 100% 충당할 수 있습니다.
           </p>
           <p class="text-xs text-slate-600 leading-relaxed">
             💡 <strong>첫째(${stateProfile.child1Name}) 물려주기 절감 팁</strong>: 바운서, 아기침대, 내복, 그림책은 첫째 물품을 재사용하여 약 80~120만 원을 절감하고, 카시트·젖병소독기·위생소모품 위주로만 신규 구매하세요.
@@ -3083,10 +3285,10 @@ service cloud.firestore {
 
     // SMS / KakaoTalk Parser Engine
     const SMS_SAMPLES = [
-      "[Web발신] [국민카드 1234] 05/18 14:22 미래산부인과 85,000원 일시불 승인 (22주 정밀초음파)",
-      "[Web발신] [신한카드] 05/19 11:05 베이비하우스 64,000원 일시불 승인 (아기 기저귀 및 물티슈)",
+      "[Web발신] [국민카드 1234] 12/07 14:22 미래산부인과 85,000원 일시불 승인 (22주 정밀초음파)",
+      "[Web발신] [신한카드] 12/07 11:05 베이비하우스 64,000원 일시불 승인 (아기 기저귀 및 물티슈)",
       "[알림톡] 우리은행 계좌이체 출금 500,000원 드라마산후조리원 계약금 잔액 2,450,000원",
-      "[Web발신] [삼성 iD 카드] 05/20 19:40 마켓컬리 78,500원 승인 (주말 가족 식료품)"
+      "[Web발신] [삼성 iD 카드] 12/07 19:40 마켓컬리 78,500원 승인 (주말 가족 식료품)"
     ];
     let lastParsedSmsObject = null;
 
@@ -3112,14 +3314,12 @@ service cloud.firestore {
         else card_name = stateCards[0] ? stateCards[0].name : '신용카드';
       }
 
-      // Date / time
       const mdMatch = text.match(/(\d{2})\/(\d{2})\s+(\d{2}:\d{2})/);
       const curYear = new Date().getFullYear();
       const timestamp = mdMatch
         ? `${curYear}-${mdMatch[1]}-${mdMatch[2]} ${mdMatch[3]}:00`
         : `${getTodayDateString()} 12:00:00`;
 
-      // Rule 1: 산부인과, 조리원, 베이비 -> 출산준비(태아) or 육아(17개월)
       let suggested_category = '식비';
       let target_member = '가족공통';
       let memo = '자동 파싱 내역';
@@ -3377,6 +3577,43 @@ service cloud.firestore {
 
       document.getElementById('btnGoAllTx').addEventListener('click', () => switchTab('transactions'));
 
+      // Shared Previous / Next / Current Month Navigation Buttons
+      const goPrevMonthFn = () => {
+        const nextYm = shiftYearMonth(getActiveDashboardYm(), -1);
+        stateProfile.activeYm = nextYm;
+        stateProfile.monthLabel = formatYearMonthKorean(nextYm);
+        renderAll();
+      };
+      const goNextMonthFn = () => {
+        const nextYm = shiftYearMonth(getActiveDashboardYm(), 1);
+        stateProfile.activeYm = nextYm;
+        stateProfile.monthLabel = formatYearMonthKorean(nextYm);
+        renderAll();
+      };
+      const resetToCurrentMonthFn = () => {
+        const currYm = getCurrentYearMonth();
+        stateProfile.activeYm = currYm;
+        stateProfile.monthLabel = formatYearMonthKorean(currYm);
+        renderAll();
+      };
+
+      document.querySelectorAll('.btn-shared-prev-month').forEach(btn => btn.addEventListener('click', goPrevMonthFn));
+      document.querySelectorAll('.btn-shared-next-month').forEach(btn => btn.addEventListener('click', goNextMonthFn));
+      document.querySelectorAll('.btn-shared-curr-month').forEach(btn => btn.addEventListener('click', resetToCurrentMonthFn));
+
+      // Auto-check month rollover when returning to app tab or crossing midnight
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          const rolled = ensureMonthlyRollover({ notify: true, saveAfter: true });
+          if (rolled) renderAll();
+        }
+      });
+
+      setInterval(() => {
+        const rolled = ensureMonthlyRollover({ notify: true, saveAfter: true });
+        if (rolled) renderAll();
+      }, 60000);
+
       // View Switcher & Mobile Font Scale Controls
       document.getElementById('btnViewWide').addEventListener('click', () => setViewMode('WIDE'));
       document.getElementById('btnViewMobile').addEventListener('click', () => setViewMode('MOBILE'));
@@ -3400,7 +3637,7 @@ service cloud.firestore {
 
       // Header Brand Click -> Profile Modal
       document.getElementById('headerBrandArea').addEventListener('click', () => {
-        document.getElementById('profMonthLabel').value = stateProfile.monthLabel;
+        document.getElementById('profActiveYm').value = getActiveDashboardYm();
         document.getElementById('profHusband').value = stateProfile.husband;
         document.getElementById('profWife').value = stateProfile.wife;
         document.getElementById('profChild1Name').value = stateProfile.child1Name;
@@ -3417,7 +3654,9 @@ service cloud.firestore {
 
       document.getElementById('profileEditForm').addEventListener('submit', e => {
         e.preventDefault();
-        stateProfile.monthLabel = document.getElementById('profMonthLabel').value.trim() || '2026년 11월';
+        const chosenYm = document.getElementById('profActiveYm').value || getCurrentYearMonth();
+        stateProfile.activeYm = chosenYm;
+        stateProfile.monthLabel = formatYearMonthKorean(chosenYm);
         stateProfile.husband = document.getElementById('profHusband').value.trim() || '남편';
         stateProfile.wife = document.getElementById('profWife').value.trim() || '아내';
         stateProfile.child1Name = document.getElementById('profChild1Name').value.trim() || '첫째';
@@ -3470,9 +3709,14 @@ service cloud.firestore {
           if (ownerVal === '첫째' || ownerVal === '둘째') catVal = ownerVal;
           else if (catVal === '첫째' || catVal === '둘째') ownerVal = catVal;
         }
+        const chosenDate = document.getElementById('formDate').value || getTodayDateString();
+        const ym = chosenDate.slice(0, 7);
+        if (ym && !EXCLUDED_LEGACY_MONTHS.includes(ym)) {
+          stateDeletedMonths = stateDeletedMonths.filter(m => m !== ym);
+        }
         const newTx = {
           id: 't_' + Date.now(),
-          date: document.getElementById('formDate').value,
+          date: chosenDate,
           type: currentFormType,
           owner: ownerVal,
           payMode: document.getElementById('formPayMode').value,
@@ -3513,10 +3757,15 @@ service cloud.firestore {
           if (ownerVal === '첫째' || ownerVal === '둘째') catVal = ownerVal;
           else if (catVal === '첫째' || catVal === '둘째') ownerVal = catVal;
         }
+        const chosenDate = document.getElementById('editTxDate').value || getTodayDateString();
+        const ym = chosenDate.slice(0, 7);
+        if (ym && !EXCLUDED_LEGACY_MONTHS.includes(ym)) {
+          stateDeletedMonths = stateDeletedMonths.filter(m => m !== ym);
+        }
         const payload = {
           id: id || ('t_' + Date.now()),
           type: txTypeVal,
-          date: document.getElementById('editTxDate').value,
+          date: chosenDate,
           owner: ownerVal,
           payMode: document.getElementById('editTxPayMode').value,
           methodName: document.getElementById('editTxMethodName').value,
@@ -3538,8 +3787,9 @@ service cloud.firestore {
       });
 
       // Filters
-      ['filterTxType', 'filterTxMethod', 'filterTxCategory', 'filterTxSearch'].forEach(id => {
-        document.getElementById(id).addEventListener('input', renderTransactionsTab);
+      ['filterTxMonth', 'filterTxType', 'filterTxMethod', 'filterTxCategory', 'filterTxSearch'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', renderTransactionsTab);
       });
 
       // Add Card Form
@@ -3629,20 +3879,21 @@ service cloud.firestore {
       document.getElementById('btnOpenMonthlyModal').addEventListener('click', () => openMonthlyEdit(getCurrentYearMonth()));
       document.getElementById('monthlyChartWindowSize').addEventListener('change', (e) => {
         monthlyChartWindowSize = e.target.value;
-        monthlyChartOffset = 0;
+        monthlyChartUserPaged = false;
         renderMonthlyFlowTab();
       });
       document.getElementById('btnChartPrevMonth').addEventListener('click', () => {
         if (monthlyChartOffset > 0) {
+          monthlyChartUserPaged = true;
           monthlyChartOffset--;
           renderMonthlyFlowTab();
         }
       });
       document.getElementById('btnChartNextMonth').addEventListener('click', () => {
+        monthlyChartUserPaged = true;
         monthlyChartOffset++;
         renderMonthlyFlowTab();
       });
-      // Touch swipe navigation on monthly charts
       ['monthlyFlowChartCanvas', 'monthlySubTrendChartCanvas'].forEach(canvasId => {
         const cEl = document.getElementById(canvasId);
         if (!cEl) return;
@@ -3655,6 +3906,7 @@ service cloud.firestore {
           const dx = e.changedTouches[0].clientX - touchStartX;
           touchStartX = null;
           if (Math.abs(dx) > 40) {
+            monthlyChartUserPaged = true;
             if (dx < 0) { monthlyChartOffset++; renderMonthlyFlowTab(); }
             else if (dx > 0 && monthlyChartOffset > 0) { monthlyChartOffset--; renderMonthlyFlowTab(); }
           }
@@ -3666,7 +3918,9 @@ service cloud.firestore {
       document.getElementById('monthlyEditForm').addEventListener('submit', e => {
         e.preventDefault();
         const month = document.getElementById('mFormMonth').value;
-        stateDeletedMonths = stateDeletedMonths.filter(m => m !== month);
+        if (!EXCLUDED_LEGACY_MONTHS.includes(month)) {
+          stateDeletedMonths = stateDeletedMonths.filter(m => m !== month);
+        }
         const entry = {
           month,
           income: parseCommaNumber(document.getElementById('mFormIncome').value),
@@ -3729,7 +3983,7 @@ service cloud.firestore {
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = `패밀리포켓_가계부내역_${new Date().toISOString().slice(0, 10)}.csv`;
+        link.download = `패밀리포켓_가계부내역_${getTodayDateString()}.csv`;
         link.click();
         showToast('엑셀(CSV) 파일이 다운로드되었습니다.');
       });
@@ -3738,7 +3992,7 @@ service cloud.firestore {
         const blob = new Blob([JSON.stringify(buildFullBackupPayload(), null, 2)], { type: 'application/json' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = `family_pocket_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        link.download = `family_pocket_backup_${getTodayDateString()}.json`;
         link.click();
         showToast('통합 백업 파일(.json)이 저장되었습니다.');
       });
@@ -3748,7 +4002,7 @@ service cloud.firestore {
         if (!file) return;
         const reader = new FileReader();
         reader.onload = ev => {
-          applyCloudPayloadString(ev.target.result, Date.now(), 'manual_restore');
+          applyCloudPayloadString(ev.target.result, Date.now(), 'manual_restore', true);
           saveState();
           document.getElementById('backupModal').classList.add('hidden');
           showToast('백업 파일에서 데이터가 복원되었습니다!');
@@ -3767,7 +4021,7 @@ service cloud.firestore {
       document.getElementById('btnRestoreFromCode').addEventListener('click', () => {
         const raw = document.getElementById('backupCodeTextarea').value.trim();
         if (!raw) return;
-        applyCloudPayloadString(raw, Date.now(), 'manual_code');
+        applyCloudPayloadString(raw, Date.now(), 'manual_code', true);
         saveState();
         document.getElementById('backupModal').classList.add('hidden');
         showToast('백업 코드로 데이터가 복원되었습니다!');
@@ -3809,6 +4063,9 @@ service cloud.firestore {
 
       document.getElementById('btnApplyRecurringBatch').addEventListener('click', () => {
         const ym = document.getElementById('recurringTargetMonth').value || getCurrentYearMonth();
+        if (!EXCLUDED_LEGACY_MONTHS.includes(ym)) {
+          stateDeletedMonths = stateDeletedMonths.filter(m => m !== ym);
+        }
         stateRecurring.forEach(r => {
           const dayStr = String(r.day).padStart(2, '0');
           stateTransactions.unshift({
@@ -3921,6 +4178,10 @@ service cloud.firestore {
       document.getElementById('btnAddDirectFromSms').addEventListener('click', () => {
         if (!lastParsedSmsObject) lastParsedSmsObject = parseSmsToPureJson(document.getElementById('smsRawInput').value);
         const mapped = mapParsedSmsToInternalTx(lastParsedSmsObject);
+        const ym = (mapped.date || '').slice(0, 7);
+        if (ym && !EXCLUDED_LEGACY_MONTHS.includes(ym)) {
+          stateDeletedMonths = stateDeletedMonths.filter(m => m !== ym);
+        }
         stateTransactions.unshift(mapped);
         saveState();
         renderAll();
@@ -3945,12 +4206,14 @@ service cloud.firestore {
         stateCards = JSON.parse(JSON.stringify(INITIAL_CARDS));
         stateTransactions = JSON.parse(JSON.stringify(INITIAL_TRANSACTIONS));
         stateMonthlyHistory = JSON.parse(JSON.stringify(INITIAL_MONTHLY_HISTORY));
-        stateDeletedMonths = ['2025-01', '2025-02', '2025-03', '2025-04'];
+        stateDeletedMonths = [...EXCLUDED_LEGACY_MONTHS];
         monthlyChartOffset = 0;
+        monthlyChartUserPaged = false;
         stateBudgets = { ...INITIAL_BUDGETS };
         stateRecurring = JSON.parse(JSON.stringify(INITIAL_RECURRING));
         stateVouchers = JSON.parse(JSON.stringify(INITIAL_VOUCHERS));
         CATEGORY_MAP = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+        ensureMonthlyRollover({ notify: false, saveAfter: false });
         saveState();
         renderAll();
         showToast('초기 샘플 데이터로 복원되었습니다.');
@@ -4028,7 +4291,6 @@ service cloud.firestore {
       renderAll();
       initFirebaseCloudSync();
 
-      // Auto-switch to Mobile View if opened on a narrow smartphone screen
       if (window.innerWidth < 640) {
         setViewMode('MOBILE');
       }
@@ -4037,7 +4299,7 @@ service cloud.firestore {
       const guideModal = document.getElementById('cloudGuideModal');
       if (syncBtn) {
         syncBtn.addEventListener('click', async () => {
-          const ok = await pullStateFromCloudRest(true);
+          const ok = await pullStateFromCloudRest(true, true);
           if (ok) {
             await pushStateToCloud(true);
             showToast('✅ 실시간 클라우드와 동기화되었습니다!');
@@ -4057,7 +4319,7 @@ service cloud.firestore {
         retryBtn.addEventListener('click', async () => {
           retryBtn.textContent = '연결 확인 중...';
           await initFirebaseCloudSync();
-          const ok = await pullStateFromCloudRest(true);
+          const ok = await pullStateFromCloudRest(true, true);
           retryBtn.textContent = '🔄 지금 실시간 연결 재시도';
           if (ok || cloudApiReady) {
             if (guideModal) guideModal.classList.add('hidden');
