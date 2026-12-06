@@ -55,7 +55,6 @@
     }
     .card-swap-selected {
       outline: 3px solid #f59e0b !important;
-      outline-offset: 2px;
       background-color: #fffbeb !important;
     }
 
@@ -133,10 +132,10 @@
     }
 
     /* Force multi-column content grids to 100% 1-column stack in Mobile View, excluding bottom nav & 2-col grids */
-    body.is-mobile-view #appShellContainer .grid:not(.mobile-bottom-nav-grid):not(.mob-grid-2) {
+    body.is-mobile-view .grid:not(.mobile-bottom-nav-grid):not(.mob-grid-2) {
       grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
     }
-    body.is-mobile-view #appShellContainer .mob-grid-2 {
+    body.is-mobile-view .mob-grid-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
     body.is-mobile-view #mobileBottomNav .mobile-bottom-nav-grid {
@@ -145,9 +144,9 @@
       flex-direction: row !important;
       align-items: stretch !important;
     }
-    body.is-mobile-view #appShellContainer [class*="lg:col-span-"],
-    body.is-mobile-view #appShellContainer [class*="md:col-span-"],
-    body.is-mobile-view #appShellContainer [class*="col-span-"] {
+    body.is-mobile-view [class*="lg:col-span-"],
+    body.is-mobile-view [class*="md:col-span-"],
+    body.is-mobile-view [class*="col-span-"] {
       grid-column: span 1 / span 1 !important;
       width: 100% !important;
       max-width: 100% !important;
@@ -188,6 +187,8 @@
       text-align: left !important;
       word-break: keep-all !important;
     }
+
+    /* 7-column tables (#txFullTableBody, #dashboardRecentList) mobile card alignment */
     body.is-mobile-view #txFullTableBody tr td:nth-child(1),
     body.is-mobile-view #dashboardRecentList tr td:nth-child(1) { order: 1; font-weight: 600; color: #64748b; }
     body.is-mobile-view #txFullTableBody tr td:nth-child(2),
@@ -297,7 +298,7 @@
 
     <!-- TOP HEADER -->
     <header class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 cursor-pointer group" id="headerBrandArea" title="클릭하여 가족·아기 이름 및 기준월 설정">
+      <div class="flex items-center gap-3 cursor-pointer group" id="headerBrandArea" title="클릭하여 가족·아기 이름 및 생년월일/출산예정일 설정">
         <!-- Custom 3D-Styled Wallet SVG Logo with Heart & Two Stars -->
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 border border-indigo-100 shadow-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition">
           <svg id="headerAppLogoSvg" viewBox="0 0 120 120" class="w-10 h-10 drop-shadow-sm">
@@ -321,18 +322,13 @@
                 <stop offset="100%" stop-color="#f97316"/>
               </linearGradient>
             </defs>
-            <!-- Back Pocket & Coins -->
             <rect x="18" y="22" width="84" height="72" rx="22" fill="url(#walletBodyGrad)"/>
             <circle cx="44" cy="28" r="14" fill="url(#goldGrad)" stroke="#fff" stroke-width="2"/>
             <text x="44" y="33" text-anchor="middle" fill="#7c2d12" font-size="14" font-weight="900">₩</text>
             <circle cx="72" cy="25" r="12" fill="url(#heartGrad)"/>
-            <!-- Front Soft 3D Wallet -->
             <rect x="16" y="34" width="84" height="68" rx="26" fill="url(#walletFrontGrad)"/>
-            <!-- Clasp -->
             <rect x="86" y="56" width="20" height="24" rx="10" fill="url(#heartGrad)" stroke="#fff" stroke-width="1.5"/>
-            <!-- Center Heart -->
             <path d="M56 84 C56 84 36 72 36 58 C36 50 43 45 50 48 C53 49.5 55 52 56 54 C57 52 59 49.5 62 48 C69 45 76 50 76 58 C76 72 56 84 56 84 Z" fill="url(#heartGrad)"/>
-            <!-- Two Baby Stars -->
             <path d="M68 38 L71 44 L77 47 L71 50 L68 56 L65 50 L59 47 L65 44 Z" fill="url(#goldGrad)"/>
             <path d="M80 48 L82 52 L86 54 L82 56 L80 60 L78 56 L74 54 L78 52 Z" fill="#fb7185"/>
           </svg>
@@ -343,23 +339,22 @@
             <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight group-hover:text-indigo-600 transition">
               패밀리 포켓 <span class="text-xs font-semibold text-indigo-600">Family Pocket</span>
             </h1>
-            <span id="headerMonthBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 whitespace-nowrap">
+            <span id="headerMonthBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200">
               2026년 12월
             </span>
-            <button type="button" id="cloudSyncBadge" onclick="event.stopPropagation();" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1 whitespace-nowrap" title="클릭하여 실시간 클라우드 동기화 상태 및 규칙 확인">
+            <button type="button" id="cloudSyncBadge" onclick="event.stopPropagation();" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1" title="클릭하여 실시간 클라우드 동기화 상태 및 규칙 확인">
               <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
               <span id="cloudSyncText">클라우드 실시간 연결 중...</span>
             </button>
           </div>
           <p id="headerFamilySummary" class="text-xs text-slate-500 mt-0.5">
-            맞벌이 4인 가족 · 첫째 하준(17개월) · 둘째 뽀미(22주, D-126)
+            맞벌이 4인 가족 · 첫째 다민(17개월) · 둘째 뽀미(22주, D-126)
           </p>
         </div>
       </div>
 
       <!-- Right Controls: View Switcher & Quick Actions (Hidden in Mobile View) -->
       <div class="flex flex-wrap items-center gap-2">
-        <!-- View Mode Toggle -->
         <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
           <button type="button" id="btnViewWide" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition">
             🖥️ 와이드뷰
@@ -441,34 +436,48 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">📊 맞벌이 부부 & 4인 가족 실시간 정산 대시보드</h2>
-          <p class="text-xs text-slate-500">달이 바뀌면 자동으로 새 달로 전환되며, 전달 데이터는 [월별 누적 흐름]에 누적 기록됩니다.</p>
+          <p class="text-xs text-slate-500">수입·지출·예산 신호등·공동생활비 정산 및 아기 지출을 월 단위로 실시간 집계합니다.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Shared Month Switcher -->
-          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-1.5 py-1 shadow-2xs">
-            <button type="button" class="btn-shared-prev-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="이전 달 보기">◀</button>
-            <span id="dashActiveMonthLabel" class="px-2 text-xs font-extrabold text-indigo-700 whitespace-nowrap">2026년 12월</span>
-            <button type="button" class="btn-shared-next-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="다음 달 보기">▶</button>
-            <button type="button" class="btn-shared-curr-month hidden px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0">이번 달</button>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-2 py-1 shadow-2xs">
+            <button type="button" id="btnDashPrevMonth" class="px-2 py-0.5 rounded-lg hover:bg-slate-100 text-xs font-extrabold text-slate-700" title="이전 달 보기">◀</button>
+            <span id="dashActiveMonthLabel" class="text-xs font-extrabold text-indigo-700 px-1 whitespace-nowrap">2026년 12월</span>
+            <button type="button" id="btnDashNextMonth" class="px-2 py-0.5 rounded-lg hover:bg-slate-100 text-xs font-extrabold text-slate-700" title="다음 달 보기">▶</button>
+            <button type="button" id="btnDashCurrMonth" class="hidden ml-1 px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap">이번 달</button>
           </div>
-          <button type="button" id="btnOpenBudgetModal" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition whitespace-nowrap">
+          <button type="button" id="btnOpenBudgetModal" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
             🚦 카테고리별 예산 설정
           </button>
-          <button type="button" id="btnOpenBackupModal" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition whitespace-nowrap">
+          <button type="button" id="btnOpenBackupModal" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
             💾 백업·엑셀·기기이동
           </button>
         </div>
       </div>
 
-      <!-- Past Month Viewing Banner (Shown only when browsing a past month) -->
+      <!-- Past Month Viewing Banner -->
       <div id="pastMonthNoticeBanner" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
         <span id="pastMonthNoticeText" class="font-semibold">현재 과거 월 데이터를 조회 중입니다.</span>
         <button type="button" class="btn-shared-curr-month px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold whitespace-nowrap">이번 달로 돌아가기</button>
       </div>
 
+      <!-- Monthly Recurring Auto-Registration Prompt Banner -->
+      <div id="recurringPromptBanner" class="hidden p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-950 shadow-2xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white font-extrabold whitespace-nowrap">🔁 월초 자동알림</span>
+          <span id="recurringPromptText" class="font-bold">이번 달 정기 급여·관리비 정기 항목을 지금 한 번에 등록할까요?</span>
+        </div>
+        <div class="flex items-center gap-1.5 ml-auto">
+          <button type="button" id="btnBannerApplyRecurring" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold whitespace-nowrap shadow-2xs transition">
+            ⚡ 고정내역 원클릭 반영
+          </button>
+          <button type="button" id="btnBannerDismissRecurring" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 font-semibold whitespace-nowrap transition">
+            닫기
+          </button>
+        </div>
+      </div>
+
       <!-- KPI 4 Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <!-- Total Income -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-500">부부 합산 총수입</span>
@@ -476,11 +485,10 @@
           </div>
           <div id="kpiTotalIncome" class="text-2xl font-extrabold text-slate-900">0원</div>
           <div id="kpiIncomeBreakdown" class="text-[11px] text-slate-500 leading-relaxed">
-            남편 0원 · 아내 0원 · 정부지원 0원
+            병하 0원 · 유진 0원 · 정부지원 0원
           </div>
         </div>
 
-        <!-- Total Expense -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-500">이번 달 총지출</span>
@@ -492,7 +500,6 @@
           </div>
         </div>
 
-        <!-- Net Savings -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-500">순저축 및 잉여자금</span>
@@ -504,7 +511,6 @@
           </div>
         </div>
 
-        <!-- Baby Expense -->
         <div class="bg-white rounded-2xl p-4 border border-amber-200/90 shadow-xs space-y-2 bg-gradient-to-br from-white to-amber-50/40">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-amber-900">아기 지출</span>
@@ -528,7 +534,7 @@
             ✏️ 카테고리별 예산 설정
           </button>
         </div>
-        <div id="budgetTrafficLightGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+        <div id="budgetTrafficLightGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
       </div>
 
       <!-- Charts & Dual-Income Breakdown -->
@@ -553,7 +559,7 @@
 
         <div class="lg:col-span-7 bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">⚖️ 맞벌이 부부 수입 기여도 & 귀속별 지출 현황</h3>
+            <h3 id="coupleComparisonHeading" class="text-sm font-bold text-slate-900">⚖️ 맞벌이 부부 수입 기여도 & 귀속별(가족공통·병하·유진·다민·뽀미) 지출 현황</h3>
             <span class="text-[11px] text-slate-400">실시간 자동 정산</span>
           </div>
           <div id="coupleComparisonBox" class="space-y-3"></div>
@@ -564,6 +570,21 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Shared Living Expense Monthly Settlement Calculator -->
+      <div class="bg-white rounded-2xl p-4 border border-indigo-200/80 shadow-xs space-y-3 bg-gradient-to-br from-white to-indigo-50/30">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">🤝 맞벌이 부부 공동생활비 월말 정산기 (가족공통 · 첫째 · 둘째)</h3>
+            <p class="text-xs text-slate-500">부부 각자 결제한 공동·육아 지출을 비교해 월말 정산 이체 금액을 자동 산출합니다.</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs">
+            <button type="button" id="btnSettleEqual" class="px-2.5 py-1 rounded-lg font-bold bg-white text-indigo-700 shadow-2xs whitespace-nowrap">50 : 50 균등</button>
+            <button type="button" id="btnSettleIncomeRatio" class="px-2.5 py-1 rounded-lg font-semibold text-slate-600 whitespace-nowrap">수입 비율 비례</button>
+          </div>
+        </div>
+        <div id="coupleSettlementBox" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
       </div>
 
       <!-- Recent Transactions Table on Dashboard -->
@@ -598,7 +619,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">📈 월별 누적 흐름 & 시계열 비교</h2>
-          <p class="text-xs text-slate-500">전달 마감 데이터와 이번 달 실시간 데이터가 자동으로 누적 기록됩니다.</p>
+          <p class="text-xs text-slate-500">월별 총수입·총지출·순저축 추이와 아기 지출 흐름을 한눈에 비교하며 전달 마감 기록이 자동 누적됩니다.</p>
         </div>
         <button type="button" id="btnOpenMonthlyModal" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
           + 월별 데이터 추가/수정
@@ -704,8 +725,22 @@
     <!-- ========================================================== -->
     <section id="tab-transactions" class="tab-panel hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Left Column: Multi-Income/Expense Form + Recurring Box -->
+        <!-- Left Column: Favorites + Multi-Income/Expense Form + Recurring Box -->
         <div class="lg:col-span-4 space-y-4">
+          <!-- Favorite Quick Expense Presets -->
+          <div class="bg-white rounded-2xl p-3.5 border border-amber-200/90 shadow-xs space-y-2 bg-gradient-to-br from-white to-amber-50/30">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-900">⭐ 자주 쓰는 지출 즐겨찾기 (원터치 입력)</span>
+              <button type="button" id="btnToggleAddFav" class="text-[11px] font-bold text-indigo-600 hover:underline">+ 즐겨찾기 추가</button>
+            </div>
+            <div id="favoritePresetsBar" class="flex flex-wrap gap-1.5"></div>
+            <div id="addFavInlineWrap" class="hidden pt-1.5 border-t border-amber-200/60 flex items-center gap-1.5">
+              <input type="text" id="newFavLabel" placeholder="버튼명 (예: 🏥 소아과)" class="flex-1 rounded-lg border border-slate-200 px-2 py-1 text-xs font-semibold bg-white">
+              <input type="text" id="newFavDefaultAmt" inputmode="numeric" placeholder="기본금액(선택)" class="w-24 rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold bg-white">
+              <button type="button" id="btnSaveCurrentAsFav" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold whitespace-nowrap shrink-0">저장</button>
+            </div>
+          </div>
+
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
             <div>
               <h2 class="text-base font-extrabold text-slate-900">✍️ 다중 수입/지출 등록</h2>
@@ -713,7 +748,6 @@
             </div>
 
             <form id="txMainForm" class="space-y-3">
-              <!-- Type Toggle -->
               <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
                 <button type="button" id="btnFormTypeExpense" class="py-2 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs transition">
                   지출 (EXPENSE)
@@ -734,7 +768,6 @@
                 </div>
               </div>
 
-              <!-- Payment Method (Expense) -->
               <div id="formPaymentMethodWrap" class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">결제 수단 구분</label>
@@ -749,7 +782,27 @@
                 </div>
               </div>
 
-              <!-- Category & Subcategory -->
+              <!-- Card Installment & Performance Exclusion Options -->
+              <div id="cardExtraOptionsWrap" class="grid grid-cols-2 gap-2 items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">할부 개월 수</label>
+                  <select id="formInstallment" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold">
+                    <option value="1">일시불</option>
+                    <option value="2">2개월 할부</option>
+                    <option value="3">3개월 할부</option>
+                    <option value="4">4개월 할부</option>
+                    <option value="5">5개월 할부</option>
+                    <option value="6">6개월 할부</option>
+                    <option value="10">10개월 할부</option>
+                    <option value="12">12개월 할부</option>
+                  </select>
+                </div>
+                <label class="flex items-center gap-1.5 pt-3.5 cursor-pointer select-none text-[11px] font-bold text-slate-700">
+                  <input type="checkbox" id="formExcludeCardPerf" class="rounded text-indigo-600">
+                  <span>전월 실적 제외</span>
+                </label>
+              </div>
+
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">대분류 카테고리</label>
@@ -808,7 +861,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <select id="filterTxMonth" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-semibold">
-                <option value="ALL">전체 연월</option>
+                <option value="ALL">전체 기간</option>
               </select>
               <select id="filterTxType" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-semibold">
                 <option value="ALL">전체 (수입+지출)</option>
@@ -855,17 +908,17 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">💳 카드별 지출 현황 & 전월 실적 트래커</h2>
-          <p class="text-xs text-slate-500">달이 바뀌면 당월 실적이 자동 초기화되며, 카드를 드래그하거나 <strong>[⠿ #번호]</strong> · <strong>[◀][▶]</strong> 버튼으로 위치를 바꿀 수 있습니다.</p>
+          <p class="text-xs text-slate-500">카드를 드래그하거나 <strong>[⠿ #번호]</strong> 클릭 또는 <strong>[◀][▶]</strong> 버튼으로 위치를 자유롭게 바꿀 수 있습니다.</p>
         </div>
-        <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-1.5 py-1 shadow-2xs">
-          <button type="button" class="btn-shared-prev-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="이전 달 보기">◀</button>
-          <span id="cardsMonthBadge" class="px-2 text-xs font-extrabold text-indigo-700 whitespace-nowrap">2026년 12월</span>
-          <button type="button" class="btn-shared-next-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="다음 달 보기">▶</button>
-          <button type="button" class="btn-shared-curr-month hidden px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0">이번 달</button>
+        <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-2 py-1 shadow-2xs">
+          <button type="button" id="btnCardsPrevMonth" class="px-2 py-0.5 rounded-lg hover:bg-slate-100 text-xs font-extrabold text-slate-700" title="이전 달 실적 보기">◀</button>
+          <span id="cardsActiveMonthLabel" class="text-xs font-extrabold text-indigo-700 px-1 whitespace-nowrap">2026년 12월</span>
+          <button type="button" id="btnCardsNextMonth" class="px-2 py-0.5 rounded-lg hover:bg-slate-100 text-xs font-extrabold text-slate-700" title="다음 달 실적 보기">▶</button>
+          <button type="button" class="btn-cards-curr-month hidden ml-1 px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap">이번 달</button>
         </div>
       </div>
 
-      <!-- Add New Card Form (Thousand Comma Supported) -->
+      <!-- Add New Card Form -->
       <form id="addCardForm" class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-end">
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">카드 별칭 (카드사+이름)</label>
@@ -873,11 +926,7 @@
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">소유자 구분</label>
-          <select id="newCardOwner" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold">
-            <option value="남편">남편 카드</option>
-            <option value="아내">아내 카드</option>
-            <option value="가족공통">가족공통 카드</option>
-          </select>
+          <select id="newCardOwner" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold"></select>
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">목표 실적 금액 (원)</label>
@@ -900,7 +949,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-extrabold text-slate-900">🎁 국민행복카드 · 정부지원 바우처 잔액 트래커</h3>
-            <p class="text-xs text-slate-500">임신·출산 진료비 바우처, 첫만남이용권 등의 초기 부여 총액 대비 누적 사용 금액을 차감하여 남은 잔액을 추적합니다.</p>
+            <p class="text-xs text-slate-500">임신·출산 진료비 바우처, 첫만남이용권 등의 초기 부여 총액 대비 사용 금액을 차감하여 남은 잔액을 추적합니다.</p>
           </div>
           <button type="button" id="btnAddVoucher" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold transition">
             + 바우처 추가
@@ -917,16 +966,16 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">👶 아기 지출 트래커</h2>
-          <p class="text-xs text-slate-500">달이 바뀌면 당월 지출이 자동 초기화되며(전달은 월별흐름에 누적), <strong>[✏️]</strong> 버튼으로 세부 항목명을 수정할 수 있습니다.</p>
+          <p class="text-xs text-slate-500">상단 세부 항목 카드의 <strong>[✏️]</strong> 버튼으로 항목명을 직접 수정하거나 새 항목을 추가할 수 있습니다.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-1.5 py-1 shadow-2xs">
-            <button type="button" class="btn-shared-prev-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="이전 달 보기">◀</button>
-            <span id="babyMonthBadge" class="px-2 text-xs font-extrabold text-indigo-700 whitespace-nowrap">2026년 12월</span>
-            <button type="button" class="btn-shared-next-month px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="다음 달 보기">▶</button>
-            <button type="button" class="btn-shared-curr-month hidden px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0">이번 달</button>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-2 py-1 shadow-2xs">
+            <button type="button" id="btnBabyPrevMonth" class="px-2 py-0.5 rounded-lg hover:bg-slate-100 text-xs font-extrabold text-slate-700" title="이전 달 보기">◀</button>
+            <span id="babyActiveMonthLabel" class="text-xs font-extrabold text-indigo-700 px-1 whitespace-nowrap">2026년 12월</span>
+            <button type="button" id="btnBabyNextMonth" class="px-2 py-0.5 rounded-lg hover:bg-slate-100 text-xs font-extrabold text-slate-700" title="다음 달 보기">▶</button>
+            <button type="button" class="btn-baby-curr-month hidden ml-1 px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap">이번 달</button>
           </div>
-          <button type="button" id="btnBabyQuickAdd" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition whitespace-nowrap">
+          <button type="button" id="btnBabyQuickAdd" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
             + 수입/지출 등록
           </button>
         </div>
@@ -938,10 +987,10 @@
           <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
             <div>
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">첫째</span>
-              <h3 id="firstChildTrackerTitle" class="text-base font-extrabold text-slate-900 mt-1">👦 첫째 하준 (17개월) 지출 트래커</h3>
+              <h3 id="firstChildTrackerTitle" class="text-base font-extrabold text-slate-900 mt-1">👦 첫째 다민 (17개월) 지출 트래커</h3>
             </div>
             <div class="text-right">
-              <span class="text-[11px] text-slate-400">당월 합계</span>
+              <span class="text-[11px] text-slate-400">기준 월 합계</span>
               <div id="firstChildTotalAmount" class="text-xl font-extrabold text-sky-700">0원</div>
             </div>
           </div>
@@ -965,7 +1014,7 @@
           </div>
         </div>
 
-        <!-- Second Child Tracker (Identical structure & subcategories to First Child, no subtitle below title) -->
+        <!-- Second Child Tracker -->
         <div class="bg-white rounded-2xl p-4 border border-amber-200/90 shadow-xs space-y-3">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
             <div>
@@ -973,7 +1022,7 @@
               <h3 id="secondChildTrackerTitle" class="text-base font-extrabold text-slate-900 mt-1">👶 둘째 뽀미 (22주) 지출 트래커</h3>
             </div>
             <div class="text-right">
-              <span class="text-[11px] text-slate-400">당월 합계</span>
+              <span class="text-[11px] text-slate-400">기준 월 합계</span>
               <div id="secondChildTotalAmount" class="text-xl font-extrabold text-amber-700">0원</div>
             </div>
           </div>
@@ -1007,16 +1056,16 @@
         <div>
           <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">CFP 공인 재무설계사 엔진</span>
           <h2 class="text-lg font-extrabold text-slate-900 mt-1">📑 맞벌이 4인 가구 맞춤형 월간 재정 진단 리포트</h2>
-          <p id="cfpFamilySubtitle" class="text-xs text-slate-500">현재 기준 월 가계부 데이터를 기반으로 저축률·카드 실적·출산 예산을 실시간 분석합니다.</p>
+          <p id="cfpFamilySubtitle" class="text-xs text-slate-500">현재 가계부 데이터를 기반으로 저축률·카드 실적·출산 예산·연말정산을 실시간 분석합니다.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-1.5 py-1">
-            <button type="button" class="btn-shared-prev-month px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="이전 달 리포트 보기">◀</button>
-            <span id="cfpMonthBadge" class="px-2 text-xs font-extrabold text-indigo-700 whitespace-nowrap">2026년 12월</span>
-            <button type="button" class="btn-shared-next-month px-2 py-0.5 rounded-lg bg-white hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0" title="다음 달 리포트 보기">▶</button>
-            <button type="button" class="btn-shared-curr-month hidden px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap shrink-0">이번 달</button>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1">
+            <button type="button" id="btnCfpPrevMonth" class="px-2 py-0.5 rounded-lg hover:bg-slate-200 text-xs font-extrabold text-slate-700" title="이전 달 리포트 보기">◀</button>
+            <span id="cfpActiveMonthLabel" class="text-xs font-extrabold text-indigo-700 px-1 whitespace-nowrap">2026년 12월</span>
+            <button type="button" id="btnCfpNextMonth" class="px-2 py-0.5 rounded-lg hover:bg-slate-200 text-xs font-extrabold text-slate-700" title="다음 달 리포트 보기">▶</button>
+            <button type="button" class="btn-cfp-curr-month hidden ml-1 px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold whitespace-nowrap">이번 달</button>
           </div>
-          <button type="button" id="btnCopyCfpReport" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition whitespace-nowrap">
+          <button type="button" id="btnCopyCfpReport" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
             📋 리포트 전문 복사하기
           </button>
         </div>
@@ -1026,7 +1075,7 @@
       <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 class="text-sm font-bold text-slate-900">🍼 둘째 출산·조리원·신생아 용품 목표 예산 시뮬레이터</h3>
-          <p class="text-xs text-slate-500">출산까지 남은 약 4개월 동안 준비할 총 목표 예산을 입력하면 월 필요 저축액을 계산합니다.</p>
+          <p class="text-xs text-slate-500">출산까지 남은 기간 동안 준비할 총 목표 예산을 입력하면 월 필요 저축액을 계산합니다.</p>
         </div>
         <div class="flex items-center gap-2">
           <label class="text-xs font-bold text-slate-700">총 목표 예산(원):</label>
@@ -1038,7 +1087,7 @@
     </section>
 
     <!-- ========================================================== -->
-    <!-- TAB 7: 결제문자 알림톡 입력 (Located right of CFP Report)     -->
+    <!-- TAB 7: 결제문자 알림톡 입력                                   -->
     <!-- ========================================================== -->
     <section id="tab-sms" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3">
@@ -1049,7 +1098,6 @@
           </div>
         </div>
 
-        <!-- Sample SMS Buttons -->
         <div class="flex flex-wrap gap-1.5">
           <button type="button" data-sms-sample="0" class="sms-sample-btn px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-semibold transition">
             샘플1: 산부인과 초음파 (국민카드)
@@ -1114,8 +1162,8 @@
             <pre class="text-[11px] font-mono text-slate-700 whitespace-pre-wrap leading-relaxed">
 [users / family_members]
 - id (PK, UUID)
-- role ('HUSBAND' | 'WIFE' | 'CHILD1' | 'CHILD2')
-- display_name, months_or_weeks, d_day
+- role ('BYUNGHA' | 'YUJIN' | 'CHILD1' | 'CHILD2')
+- display_name, birth_or_due_date
 
 [payment_cards]
 - id (PK), alias_name, owner_role
@@ -1126,24 +1174,23 @@
 - id (PK), tx_date (DATE)
 - tx_type ('INCOME' | 'EXPENSE')
 - owner_role, pay_mode ('CASH' | 'CARD')
-- card_id (FK, nullable)
+- exclude_from_card_perf (BOOL)
 - category, subcategory, title, amount (INT)
 
-[vouchers]
-- id (PK), name, total_grant (INT)
-- linked_card_name, manual_used (INT)</pre>
+[monthly_history]
+- month (PK, YYYY-MM), income, expense
+- card, first, second, is_archived (BOOL)</pre>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <h3 class="font-extrabold text-slate-900">2. REST API & Cloud Sync 엔드포인트</h3>
             <pre class="text-[11px] font-mono text-slate-700 whitespace-pre-wrap leading-relaxed">
 GET    /api/v1/dashboard?month=2026-12
-POST   /api/v1/transactions
+POST   /api/v1/transactions (supports installment split)
 PUT    /api/v1/transactions/:id
 DELETE /api/v1/transactions/:id
-PUT    /api/v1/cards/reorder
-POST   /api/v1/sms-parser/parse
-GET    /api/v1/cfp-report?month=2026-12
+POST   /api/v1/monthly-rollover
+GET    /api/v1/settlement?month=2026-12&amp;mode=EQUAL|INCOME
 
 [Firebase Firestore 실시간 연동]
 Collection: households
@@ -1154,17 +1201,14 @@ Document:   main_family (onSnapshot 실시간 구독)</pre>
             <h3 class="font-extrabold text-slate-900">3. React / Flutter UI 컴포넌트 트리</h3>
             <pre class="text-[11px] font-mono text-slate-700 whitespace-pre-wrap leading-relaxed">
 AppShell (Wide / Mobile Adaptive)
- ├── HeaderBrandBar (3D Logo + Auto Rollover)
- ├── BudgetTrafficLightGrid (80%/100% Alert)
- ├── MonthlyCumulativeFlowView
- ├── MultiTransactionWorkspace
- │    ├── QuickEntryForm + RecurringBatchBox
- │    └── KeepAllCenteredTransactionTable
- ├── CardPerformanceSortableGrid
- │    └── NationalHappinessVoucherTracker
+ ├── HeaderBrandBar (3D Logo + Auto Age/D-Day Modal)
+ ├── MonthlyRolloverController (Auto Archive + Month Nav)
+ ├── BudgetTrafficLightGrid + SharedExpenseSettlement
+ ├── MonthlyCumulativeFlowView (Paginated Charts)
+ ├── MultiTransactionWorkspace (Favorites + Installment)
+ ├── CardPerformanceSortableGrid (Perf Exclusion Support)
  ├── BabyExpenseDualTracker (Inline Editable)
- ├── CfpFinancialAdvisorReport
- └── SmsJsonParserEngine</pre>
+ └── CfpFinancialAdvisorReport (Year-End Tax Preview)</pre>
           </div>
         </div>
       </div>
@@ -1206,7 +1250,7 @@ AppShell (Wide / Mobile Adaptive)
   <div id="profileModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-slate-200 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <h3 class="font-extrabold text-sm text-slate-900">👨‍👩‍👧‍👦 가족 · 아기 이름 및 기준월 설정</h3>
+        <h3 class="font-extrabold text-sm text-slate-900">👨‍👩‍👧‍👦 가족 · 아기 이름 및 생년월일/출산예정일 설정</h3>
         <button type="button" id="btnCloseProfileModal" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
       </div>
       <form id="profileEditForm" class="space-y-3 text-xs">
@@ -1216,28 +1260,38 @@ AppShell (Wide / Mobile Adaptive)
             <input type="month" id="profActiveYm" class="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold">
           </div>
           <div>
-            <label class="block font-bold text-slate-600 mb-1">부부 호칭 (남편 / 아내)</label>
+            <label class="block font-bold text-slate-600 mb-1">부부 이름 (남편 / 아내)</label>
             <div class="grid grid-cols-2 gap-1">
               <input type="text" id="profHusband" class="rounded-xl border border-slate-200 px-2 py-2 font-semibold">
               <input type="text" id="profWife" class="rounded-xl border border-slate-200 px-2 py-2 font-semibold">
             </div>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block font-bold text-slate-600 mb-1">첫째 아기 이름</label>
-            <input type="text" id="profChild1Name" class="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold">
+            <input type="text" id="profChild1Name" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 font-semibold">
           </div>
           <div>
-            <label class="block font-bold text-slate-600 mb-1">첫째 개월 수 표시</label>
-            <input type="text" id="profChild1Age" class="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold">
+            <label class="block font-bold text-slate-600 mb-1">첫째 생년월일 (자동계산)</label>
+            <input type="date" id="profChild1BirthDate" class="w-full rounded-xl border border-slate-200 px-2 py-2 font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">개월 수 표시</label>
+            <input type="text" id="profChild1Age" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 font-semibold">
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-bold text-slate-600 mb-1">둘째 이름/태명</label>
             <input type="text" id="profChild2Name" class="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold">
           </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">둘째 출산예정일 (자동계산)</label>
+            <input type="date" id="profChild2DueDate" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 font-semibold">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-bold text-slate-600 mb-1">임신 주수/개월</label>
             <input type="text" id="profChild2Weeks" class="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold">
@@ -1255,7 +1309,7 @@ AppShell (Wide / Mobile Adaptive)
     </div>
   </div>
 
-  <!-- MODAL 2: TRANSACTION ADD / EDIT MODAL (Titled '수입/지출 등록') -->
+  <!-- MODAL 2: TRANSACTION ADD / EDIT MODAL -->
   <div id="txEditModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-slate-200 shadow-xl space-y-3">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -1294,6 +1348,10 @@ AppShell (Wide / Mobile Adaptive)
           <label class="block font-bold text-slate-600 mb-1">카드 / 결제수단명</label>
           <select id="editTxMethodName" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 font-semibold"></select>
         </div>
+        <label id="editTxExcludeWrap" class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+          <input type="checkbox" id="editTxExcludeCardPerf" class="rounded text-indigo-600">
+          <span>전월 실적 합산에서 제외 (관리비·세금·바우처 결제 등)</span>
+        </label>
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-bold text-slate-600 mb-1">대분류 카테고리</label>
@@ -1338,11 +1396,7 @@ AppShell (Wide / Mobile Adaptive)
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-bold text-slate-600 mb-1">소유자</label>
-            <select id="editCardOwner" class="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold">
-              <option value="남편">남편</option>
-              <option value="아내">아내</option>
-              <option value="가족공통">가족공통</option>
-            </select>
+            <select id="editCardOwner" class="w-full rounded-xl border border-slate-200 px-3 py-2 font-semibold"></select>
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">목표 실적 금액(원)</label>
@@ -1505,7 +1559,6 @@ AppShell (Wide / Mobile Adaptive)
             <option value="변동지출">변동지출</option>
             <option value="첫째">첫째</option>
             <option value="둘째">둘째</option>
-            <option value="부부 개인">부부 개인</option>
             <option value="수입">수입</option>
           </select>
         </div>
@@ -1579,7 +1632,7 @@ AppShell (Wide / Mobile Adaptive)
       <div class="space-y-2.5 text-xs text-slate-700">
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="font-bold text-slate-900">✅ 마지막 1단계: Firestore [규칙(Rules)] 탭 확인</div>
-          <p class="text-slate-600">파이어베이스 콘솔의 <strong>Firestore Database ➔ 상단 [규칙(Rules)] 탭</strong>에서 아래 코드를 붙여넣고 <strong>[게시(Publish)]</strong>를 누르면 즉시 초록불로 실시간 연동됩니다. (처음 만들 때 '테스트 모드'로 만드셨다면 이미 설정되어 있습니다!)</p>
+          <p class="text-slate-600">파이어베이스 콘솔의 <strong>Firestore Database ➔ 상단 [규칙(Rules)] 탭</strong>에서 아래 코드를 붙여넣고 <strong>[게시(Publish)]</strong>를 누르면 즉시 초록불로 실시간 연동됩니다.</p>
           <pre id="firestoreRulesSample" class="p-2.5 rounded-lg bg-slate-900 text-emerald-400 font-mono text-[11px] overflow-x-auto">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -1639,7 +1692,8 @@ service cloud.firestore {
     let firestoreGetDocFn = null;
     let firestoreUnsubscribe = null;
 
-    // Date Helpers: Always return current local today's date (YYYY-MM-DD and YYYY-MM)
+    const EXCLUDED_LEGACY_MONTHS = ['2025-01', '2025-02', '2025-03', '2025-04'];
+
     function getTodayDateString() {
       const now = new Date();
       const y = now.getFullYear();
@@ -1658,30 +1712,18 @@ service cloud.firestore {
       return `${y}년 ${Number(m)}월`;
     }
 
-    function parseKoreanMonthLabelToYm(label) {
-      if (!label) return '';
-      const m = String(label).match(/(20\d{2})\s*년\s*(\d{1,2})\s*월/);
-      if (!m) return '';
-      return `${m[1]}-${String(m[2]).padStart(2, '0')}`;
-    }
-
     function shiftYearMonth(ym, deltaMonths) {
       const [yStr, mStr] = (ym || getCurrentYearMonth()).split('-');
       const d = new Date(Number(yStr), Number(mStr) - 1 + deltaMonths, 1);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      return `${y}-${m}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
-    const EXCLUDED_LEGACY_MONTHS = ['2025-01', '2025-02', '2025-03', '2025-04'];
-
-    // 2. Default Categories (First & Second child have identical 5 default subcategories)
+    // 2. Default Categories ('부부 개인' completely removed)
     const DEFAULT_CATEGORIES = {
       '고정지출': ['주거비/대출이자', '아파트 관리비', '통신/인터넷', '보장성 보험료', '정기구독'],
       '변동지출': ['식비/장보기', '외식/배달', '생필품', '교통/주유', '문화/여가', '의료/건강'],
       '첫째': ['분유/유아식/간식', '기저귀/위생용품', '장난감/도서', '문센/키즈카페/체험', '소아과/약국'],
       '둘째': ['분유/유아식/간식', '기저귀/위생용품', '장난감/도서', '문센/키즈카페/체험', '소아과/약국'],
-      '부부 개인': ['남편 용돈', '아내 용돈', '경조사/모임'],
       '수입': ['정기 급여', '상여금/인센티브', '부모급여/아동수당', '정부 바우처', '기타 부수입']
     };
     let CATEGORY_MAP = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
@@ -1690,52 +1732,53 @@ service cloud.firestore {
       activeYm: getCurrentYearMonth(),
       lastObservedRealYm: getCurrentYearMonth(),
       monthLabel: formatYearMonthKorean(getCurrentYearMonth()),
-      husband: '남편',
-      wife: '아내',
-      child1Name: '하준',
+      husband: '병하',
+      wife: '유진',
+      child1Name: '다민',
+      child1BirthDate: '2025-07-07',
       child1Age: '17개월',
       child2Name: '뽀미',
+      child2DueDate: '2027-04-12',
       child2Weeks: '22주',
       child2Dday: 'D-126',
       targetBirthBudget: 4500000
     };
 
     const INITIAL_CARDS = [
-      { id: 'c1', name: '국민 탄탄대로 올쇼핑', owner: '남편', target: 800000, benefit: '대형마트·공과금·통신 10% 할인' },
-      { id: 'c2', name: '신한 미스터라이프', owner: '아내', target: 500000, benefit: '병원·약국·온라인쇼핑·공과금 할인' },
-      { id: 'c3', name: '삼성 iD ON (국민행복)', owner: '아내', target: 400000, benefit: '산부인과·보육료 바우처 및 배달 할인' },
+      { id: 'c1', name: '국민 탄탄대로 올쇼핑', owner: '병하', target: 800000, benefit: '대형마트·공과금·통신 10% 할인' },
+      { id: 'c2', name: '신한 미스터라이프', owner: '유진', target: 500000, benefit: '병원·약국·온라인쇼핑·공과금 할인' },
+      { id: 'c3', name: '삼성 iD ON (국민행복)', owner: '유진', target: 400000, benefit: '산부인과·보육료 바우처 및 배달 할인' },
       { id: 'c4', name: '현대 ZERO 에디션', owner: '가족공통', target: 300000, benefit: '전 가맹점 무실적 1.2% 청구할인' }
     ];
 
     const INITIAL_TRANSACTIONS = [
-      { id: 't1', date: '2026-11-01', type: 'INCOME', owner: '남편', payMode: 'CASH', methodName: '급여통장', category: '수입', subcategory: '정기 급여', title: '남편 11월 급여 실수령', amount: 4200000 },
-      { id: 't2', date: '2026-11-01', type: 'INCOME', owner: '아내', payMode: 'CASH', methodName: '급여통장', category: '수입', subcategory: '정기 급여', title: '아내 11월 급여 실수령', amount: 3600000 },
+      { id: 't1', date: '2026-11-01', type: 'INCOME', owner: '병하', payMode: 'CASH', methodName: '급여통장', category: '수입', subcategory: '정기 급여', title: '병하 11월 급여 실수령', amount: 4200000 },
+      { id: 't2', date: '2026-11-01', type: 'INCOME', owner: '유진', payMode: 'CASH', methodName: '급여통장', category: '수입', subcategory: '정기 급여', title: '유진 11월 급여 실수령', amount: 3600000 },
       { id: 't3', date: '2026-11-25', type: 'INCOME', owner: '정부지원금', payMode: 'CASH', methodName: '행복출산계좌', category: '수입', subcategory: '부모급여/아동수당', title: '17개월 부모급여(50만)+아동수당(10만)', amount: 600000 },
       { id: 't4', date: '2026-11-03', type: 'EXPENSE', owner: '가족공통', payMode: 'CASH', methodName: '자동이체', category: '고정지출', subcategory: '주거비/대출이자', title: '주택담보대출 원리금', amount: 1150000 },
-      { id: 't5', date: '2026-11-05', type: 'EXPENSE', owner: '가족공통', payMode: 'CARD', methodName: '국민 탄탄대로 올쇼핑', category: '고정지출', subcategory: '아파트 관리비', title: '아파트 관리비 및 도시가스', amount: 280000 },
+      { id: 't5', date: '2026-11-05', type: 'EXPENSE', owner: '가족공통', payMode: 'CARD', methodName: '국민 탄탄대로 올쇼핑', category: '고정지출', subcategory: '아파트 관리비', title: '아파트 관리비 및 도시가스', amount: 280000, excludeFromCardPerf: true },
       { id: 't6', date: '2026-11-07', type: 'EXPENSE', owner: '첫째', payMode: 'CARD', methodName: '신한 미스터라이프', category: '첫째', subcategory: '기저귀/위생용품', title: '하기스 팬티기저귀 4박스 & 물티슈', amount: 148000 },
       { id: 't7', date: '2026-11-09', type: 'EXPENSE', owner: '첫째', payMode: 'CARD', methodName: '신한 미스터라이프', category: '첫째', subcategory: '분유/유아식/간식', title: '한우 유아식 반찬 및 아기 치즈', amount: 135000 },
       { id: 't8', date: '2026-11-11', type: 'EXPENSE', owner: '첫째', payMode: 'CARD', methodName: '현대 ZERO 에디션', category: '첫째', subcategory: '문센/키즈카페/체험', title: '오감발달 문화센터 가을학기 등록', amount: 120000 },
       { id: 't9', date: '2026-11-12', type: 'EXPENSE', owner: '둘째', payMode: 'CARD', methodName: '삼성 iD ON (국민행복)', category: '둘째', subcategory: '소아과/약국', title: '산부인과 22주 정밀초음파 및 철분제', amount: 115000 },
       { id: 't10', date: '2026-11-14', type: 'EXPENSE', owner: '둘째', payMode: 'CARD', methodName: '국민 탄탄대로 올쇼핑', category: '둘째', subcategory: '기저귀/위생용품', title: '신생아 밤부 베냇저고리 & 천기저귀 세트', amount: 165000 },
       { id: 't11', date: '2026-11-16', type: 'EXPENSE', owner: '가족공통', payMode: 'CARD', methodName: '국민 탄탄대로 올쇼핑', category: '변동지출', subcategory: '식비/장보기', title: '트레이더스 주말 대량 장보기', amount: 390000 },
-      { id: 't12', date: '2026-11-18', type: 'EXPENSE', owner: '남편', payMode: 'CASH', methodName: '계좌이체', category: '부부 개인', subcategory: '남편 용돈', title: '남편 11월 정기 용돈', amount: 300000 },
-      { id: 't13', date: '2026-11-18', type: 'EXPENSE', owner: '아내', payMode: 'CASH', methodName: '계좌이체', category: '부부 개인', subcategory: '아내 용돈', title: '아내 11월 정기 용돈', amount: 300000 }
+      { id: 't12', date: '2026-11-18', type: 'EXPENSE', owner: '병하', payMode: 'CASH', methodName: '계좌이체', category: '변동지출', subcategory: '식비/장보기', title: '병하 11월 점심식대 및 커피', amount: 300000 },
+      { id: 't13', date: '2026-11-18', type: 'EXPENSE', owner: '유진', payMode: 'CASH', methodName: '계좌이체', category: '변동지출', subcategory: '식비/장보기', title: '유진 11월 점심식대 및 간식', amount: 300000 }
     ];
 
     const INITIAL_MONTHLY_HISTORY = [];
 
     const INITIAL_BUDGETS = {
       '고정지출': 1800000,
-      '변동지출': 1200000,
+      '변동지출': 1500000,
       '첫째': 500000,
-      '둘째': 500000,
-      '부부 개인': 600000
+      '둘째': 500000
     };
 
     const INITIAL_RECURRING = [
-      { id: 'r1', type: 'INCOME', day: 1, title: '남편 월 급여 실수령', category: '수입', subcategory: '정기 급여', owner: '남편', payMode: 'CASH', methodName: '급여통장', amount: 4200000 },
-      { id: 'r2', type: 'INCOME', day: 1, title: '아내 월 급여 실수령', category: '수입', subcategory: '정기 급여', owner: '아내', payMode: 'CASH', methodName: '급여통장', amount: 3600000 },
+      { id: 'r1', type: 'INCOME', day: 1, title: '병하 월 급여 실수령', category: '수입', subcategory: '정기 급여', owner: '병하', payMode: 'CASH', methodName: '급여통장', amount: 4200000 },
+      { id: 'r2', type: 'INCOME', day: 1, title: '유진 월 급여 실수령', category: '수입', subcategory: '정기 급여', owner: '유진', payMode: 'CASH', methodName: '급여통장', amount: 3600000 },
       { id: 'r3', type: 'INCOME', day: 25, title: '부모급여+아동수당', category: '수입', subcategory: '부모급여/아동수당', owner: '정부지원금', payMode: 'CASH', methodName: '행복출산계좌', amount: 600000 },
       { id: 'r4', type: 'EXPENSE', day: 3, title: '주택담보대출 원리금', category: '고정지출', subcategory: '주거비/대출이자', owner: '가족공통', payMode: 'CASH', methodName: '자동이체', amount: 1150000 },
       { id: 'r5', type: 'EXPENSE', day: 5, title: '아파트 관리비', category: '고정지출', subcategory: '아파트 관리비', owner: '가족공통', payMode: 'CARD', methodName: '국민 탄탄대로 올쇼핑', amount: 280000 }
@@ -1747,6 +1790,13 @@ service cloud.firestore {
       { id: 'v3', name: '지역화폐 인센티브 충전금', grant: 500000, manualUsed: 120000, linkMethod: '현금' }
     ];
 
+    const INITIAL_FAVORITES = [
+      { id: 'fav1', label: '🏥 소아과 진료', owner: '첫째', payMode: 'CARD', methodName: '신한 미스터라이프', category: '첫째', subcategory: '소아과/약국', title: '소아과 진료 및 약국', amount: 0 },
+      { id: 'fav2', label: '👶 기저귀/물티슈', owner: '첫째', payMode: 'CARD', methodName: '국민 탄탄대로 올쇼핑', category: '첫째', subcategory: '기저귀/위생용품', title: '기저귀 및 물티슈 구매', amount: 0 },
+      { id: 'fav3', label: '🛒 마트 장보기', owner: '가족공통', payMode: 'CARD', methodName: '국민 탄탄대로 올쇼핑', category: '변동지출', subcategory: '식비/장보기', title: '마트 식자재 장보기', amount: 0 },
+      { id: 'fav4', label: '☕ 카페/간식', owner: '가족공통', payMode: 'CARD', methodName: '삼성 iD ON (국민행복)', category: '변동지출', subcategory: '외식/배달', title: '카페 음료 및 간식', amount: 0 }
+    ];
+
     // Live Application State
     let stateProfile = { ...INITIAL_PROFILE };
     let stateCards = JSON.parse(JSON.stringify(INITIAL_CARDS));
@@ -1756,12 +1806,14 @@ service cloud.firestore {
     let stateBudgets = { ...INITIAL_BUDGETS };
     let stateRecurring = JSON.parse(JSON.stringify(INITIAL_RECURRING));
     let stateVouchers = JSON.parse(JSON.stringify(INITIAL_VOUCHERS));
+    let stateFavorites = JSON.parse(JSON.stringify(INITIAL_FAVORITES));
 
     let currentFormType = 'EXPENSE';
+    let settlementSplitMode = 'EQUAL'; // 'EQUAL' | 'INCOME'
+    let dismissedRecurringPromptYm = '';
     let monthlySubTrendMode = 'BABY';
     let monthlyChartOffset = 0;
     let monthlyChartWindowSize = 6;
-    let monthlyChartUserPaged = false;
     let draggedCardIndex = null;
     let selectedSwapCardIndex = null;
     let mobileFontScale = Number(localStorage.getItem('fp_mobile_font_scale')) || 1.0;
@@ -1801,18 +1853,103 @@ service cloud.firestore {
       box.textContent = msg;
       box.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
     }
 
-    // Active Monthly Scope Helpers (Shared across Dashboard, Cards, Baby Tracker, CFP Report)
+    // Active Month & Automatic Rollover Logic
     function getActiveDashboardYm() {
-      const ym = stateProfile.activeYm || parseKoreanMonthLabelToYm(stateProfile.monthLabel) || getCurrentYearMonth();
-      return /^\d{4}-\d{2}$/.test(ym) ? ym : getCurrentYearMonth();
+      if (stateProfile && /^\d{4}-\d{2}$/.test(stateProfile.activeYm)) {
+        return stateProfile.activeYm;
+      }
+      if (stateProfile && typeof stateProfile.monthLabel === 'string') {
+        const m = stateProfile.monthLabel.match(/(\d{4})년\s*(\d{1,2})월/);
+        if (m) return `${m[1]}-${String(m[2]).padStart(2, '0')}`;
+      }
+      return getCurrentYearMonth();
     }
 
     function getActiveMonthTransactions() {
-      const activeYm = getActiveDashboardYm();
-      return (stateTransactions || []).filter(t => (t.date || '').startsWith(activeYm));
+      const ym = getActiveDashboardYm();
+      return (stateTransactions || []).filter(t => (t.date || '').startsWith(ym));
+    }
+
+    function computeMonthSummaryFromTransactions(ym) {
+      const list = (stateTransactions || []).filter(t => (t.date || '').startsWith(ym));
+      let income = 0, expense = 0, card = 0, first = 0, second = 0;
+      list.forEach(t => {
+        if (t.type === 'INCOME') income += Number(t.amount) || 0;
+        else {
+          const amt = Number(t.amount) || 0;
+          expense += amt;
+          if (t.payMode === 'CARD') card += amt;
+          if (t.category === '첫째' || t.owner === '첫째') first += amt;
+          if (t.category === '둘째' || t.owner === '둘째') second += amt;
+        }
+      });
+      return { month: ym, income, expense, card, first, second, count: list.length };
+    }
+
+    function archiveMonthSnapshot(ym) {
+      if (!ym || stateDeletedMonths.includes(ym)) return;
+      const snap = computeMonthSummaryFromTransactions(ym);
+      const existingIdx = stateMonthlyHistory.findIndex(m => m.month === ym);
+      if (snap.count > 0) {
+        const record = {
+          month: ym,
+          income: snap.income,
+          expense: snap.expense,
+          card: snap.card,
+          first: snap.first,
+          second: snap.second,
+          memo: existingIdx > -1 && stateMonthlyHistory[existingIdx].memo && !stateMonthlyHistory[existingIdx].memo.includes('마감')
+            ? stateMonthlyHistory[existingIdx].memo
+            : `${formatYearMonthKorean(ym)} 마감 누적 기록`,
+          isArchived: true
+        };
+        if (existingIdx > -1) stateMonthlyHistory[existingIdx] = record;
+        else stateMonthlyHistory.push(record);
+      }
+    }
+
+    function ensureMonthlyRollover(options = {}) {
+      const { notify = false, saveAfter = false } = options;
+      const realCurrentYm = getCurrentYearMonth();
+      const prevObservedYm = stateProfile.lastObservedRealYm || getActiveDashboardYm();
+      let rolledOver = false;
+
+      if (prevObservedYm && prevObservedYm < realCurrentYm) {
+        let cursor = prevObservedYm;
+        while (cursor < realCurrentYm) {
+          archiveMonthSnapshot(cursor);
+          cursor = shiftYearMonth(cursor, 1);
+        }
+        stateProfile.activeYm = realCurrentYm;
+        stateProfile.monthLabel = formatYearMonthKorean(realCurrentYm);
+        stateProfile.lastObservedRealYm = realCurrentYm;
+        rolledOver = true;
+      } else {
+        stateProfile.lastObservedRealYm = realCurrentYm;
+        if (!stateProfile.activeYm) {
+          stateProfile.activeYm = realCurrentYm;
+          stateProfile.monthLabel = formatYearMonthKorean(realCurrentYm);
+        }
+      }
+
+      if (rolledOver && notify) {
+        showToast(`📅 새 달(${formatYearMonthKorean(realCurrentYm)})이 시작되어 대시보드가 자동 전환되고 전달 내역은 누적 보관되었습니다.`);
+      }
+      if (rolledOver && saveAfter) {
+        saveState();
+      }
+      return rolledOver;
+    }
+
+    function setActiveDashboardMonth(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return;
+      stateProfile.activeYm = ym;
+      stateProfile.monthLabel = formatYearMonthKorean(ym);
+      saveState();
+      renderAll();
     }
 
     function sanitizeLegacyMonths() {
@@ -1820,6 +1957,17 @@ service cloud.firestore {
         if (!stateDeletedMonths.includes(ym)) stateDeletedMonths.push(ym);
       });
       stateMonthlyHistory = (stateMonthlyHistory || []).filter(m => m && m.month && !stateDeletedMonths.includes(m.month));
+
+      // Completely remove '부부 개인' / '부부개인' category everywhere
+      delete CATEGORY_MAP['부부 개인'];
+      delete CATEGORY_MAP['부부개인'];
+      delete stateBudgets['부부 개인'];
+      delete stateBudgets['부부개인'];
+      // Upgrade default spouse/child names if still legacy default
+      if (stateProfile.husband === '남편') stateProfile.husband = '병하';
+      if (stateProfile.wife === '아내') stateProfile.wife = '유진';
+      if (stateProfile.child1Name === '하준') stateProfile.child1Name = '다민';
+
       // Migrate legacy 2025-05 demo transactions to 2026-11
       const demoIds = new Set(['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12','t13']);
       (stateTransactions || []).forEach(t => {
@@ -1827,9 +1975,14 @@ service cloud.firestore {
           t.date = '2026-11-' + t.date.slice(8);
           if (typeof t.title === 'string') t.title = t.title.replace('5월', '11월');
         }
-      });
-      // Normalize any expense transactions where owner is 첫째/둘째 or category is 첫째/둘째 so Baby Tracker stays 100% synced
-      (stateTransactions || []).forEach(t => {
+        if (t.owner === '남편') t.owner = stateProfile.husband || '병하';
+        if (t.owner === '아내') t.owner = stateProfile.wife || '유진';
+        if (t.category === '부부 개인' || t.category === '부부개인') {
+          t.category = '변동지출';
+          if (t.subcategory === '남편 용돈' || t.subcategory === '아내 용돈') {
+            t.subcategory = '식비/장보기';
+          }
+        }
         if (t && t.type === 'EXPENSE') {
           if (t.owner === '첫째' || t.category === '첫째') {
             t.owner = '첫째';
@@ -1840,84 +1993,55 @@ service cloud.firestore {
           }
         }
       });
+
+      (stateCards || []).forEach(c => {
+        if (c.owner === '남편') c.owner = stateProfile.husband || '병하';
+        if (c.owner === '아내') c.owner = stateProfile.wife || '유진';
+      });
+
+      (stateRecurring || []).forEach(r => {
+        if (r.owner === '남편') r.owner = stateProfile.husband || '병하';
+        if (r.owner === '아내') r.owner = stateProfile.wife || '유진';
+        if (r.category === '부부 개인' || r.category === '부부개인') {
+          r.category = '변동지출';
+        }
+      });
     }
 
-    // Automatic Monthly Rollover & Archiving:
-    // When calendar month advances (e.g., 2026-11 -> 2026-12), automatically archive previous month(s)
-    // into stateMonthlyHistory and switch Dashboard, Cards, Baby Tracker & CFP Report to the new month!
-    function ensureMonthlyRollover(options = {}) {
-      const { notify = false, saveAfter = false } = options;
-      sanitizeLegacyMonths();
-      const realCurrentYm = getCurrentYearMonth();
-      const recordedLastRealYm = stateProfile.lastObservedRealYm || parseKoreanMonthLabelToYm(stateProfile.monthLabel) || '2026-11';
+    // Automatic Baby Months, Pregnancy Weeks & D-Day Calculator
+    function computeDynamicBabyMetrics() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
 
-      // 1) Archive all past months (< realCurrentYm) that have transactions into stateMonthlyHistory
-      const pastMonthsMap = {};
-      (stateTransactions || []).forEach(t => {
-        const ym = (t.date || '').slice(0, 7);
-        if (!ym || ym >= realCurrentYm || stateDeletedMonths.includes(ym)) return;
-        if (!pastMonthsMap[ym]) {
-          pastMonthsMap[ym] = {
-            month: ym,
-            income: 0,
-            expense: 0,
-            card: 0,
-            first: 0,
-            second: 0,
-            memo: `${formatYearMonthKorean(ym)} 마감 누적 기록`
-          };
-        }
-        if (t.type === 'INCOME') {
-          pastMonthsMap[ym].income += t.amount;
-        } else {
-          pastMonthsMap[ym].expense += t.amount;
-          if (t.payMode === 'CARD') pastMonthsMap[ym].card += t.amount;
-          if (t.category === '첫째' || t.owner === '첫째') pastMonthsMap[ym].first += t.amount;
-          if (t.category === '둘째' || t.owner === '둘째') pastMonthsMap[ym].second += t.amount;
-        }
-      });
-
-      Object.keys(pastMonthsMap).forEach(ym => {
-        const idx = stateMonthlyHistory.findIndex(m => m.month === ym);
-        if (idx > -1) {
-          const existingMemo = stateMonthlyHistory[idx].memo;
-          stateMonthlyHistory[idx] = {
-            ...pastMonthsMap[ym],
-            memo: existingMemo && !existingMemo.includes('실시간 집계') ? existingMemo : pastMonthsMap[ym].memo
-          };
-        } else {
-          stateMonthlyHistory.push(pastMonthsMap[ym]);
-        }
-      });
-
-      // 2) Roll over active month if calendar month has changed
-      let rolledOver = false;
-      if (recordedLastRealYm < realCurrentYm) {
-        rolledOver = true;
-        stateProfile.activeYm = realCurrentYm;
-        stateProfile.lastObservedRealYm = realCurrentYm;
-        stateProfile.monthLabel = formatYearMonthKorean(realCurrentYm);
-      } else {
-        if (!stateProfile.lastObservedRealYm) stateProfile.lastObservedRealYm = realCurrentYm;
-        if (!stateProfile.activeYm) {
-          stateProfile.activeYm = realCurrentYm;
-          stateProfile.monthLabel = formatYearMonthKorean(realCurrentYm);
-        } else {
-          stateProfile.monthLabel = formatYearMonthKorean(stateProfile.activeYm);
-        }
+      // Child 1 months calculation from child1BirthDate
+      if (stateProfile.child1BirthDate && /^\d{4}-\d{2}-\d{2}$/.test(stateProfile.child1BirthDate)) {
+        const [by, bm, bd] = stateProfile.child1BirthDate.split('-').map(Number);
+        let months = (today.getFullYear() - by) * 12 + (today.getMonth() + 1 - bm);
+        if (today.getDate() < bd) months -= 1;
+        stateProfile.child1Age = `${Math.max(0, months)}개월`;
       }
 
-      if (rolledOver) {
-        const formDateEl = document.getElementById('formDate');
-        if (formDateEl) formDateEl.value = getTodayDateString();
-        const recMonthEl = document.getElementById('recurringTargetMonth');
-        if (recMonthEl) recMonthEl.value = realCurrentYm;
-        if (saveAfter) saveState();
-        if (notify) {
-          showToast(`📅 ${formatYearMonthKorean(realCurrentYm)}로 자동 전환되었습니다. 전달 데이터는 [월별 누적 흐름]에 보관됩니다.`);
+      // Child 2 pregnancy weeks & D-Day calculation from child2DueDate
+      if (stateProfile.child2DueDate && /^\d{4}-\d{2}-\d{2}$/.test(stateProfile.child2DueDate)) {
+        const [dy, dm, dd] = stateProfile.child2DueDate.split('-').map(Number);
+        const due = new Date(dy, dm - 1, dd);
+        due.setHours(0, 0, 0, 0);
+        const diffDays = Math.round((due.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+        if (diffDays > 0) {
+          const elapsedDays = Math.max(0, 280 - diffDays);
+          const weeks = Math.floor(elapsedDays / 7);
+          stateProfile.child2Weeks = `${weeks}주`;
+          stateProfile.child2Dday = `D-${diffDays}`;
+        } else if (diffDays === 0) {
+          stateProfile.child2Weeks = '40주 출산예정일';
+          stateProfile.child2Dday = 'D-Day';
+        } else {
+          const daysAfter = Math.abs(diffDays);
+          const monthsAfter = Math.floor(daysAfter / 30);
+          stateProfile.child2Weeks = monthsAfter >= 1 ? `생후 ${monthsAfter}개월` : `생후 ${daysAfter}일`;
+          stateProfile.child2Dday = `D+${daysAfter}`;
         }
       }
-      return rolledOver;
     }
 
     function buildFullBackupPayload() {
@@ -1930,6 +2054,7 @@ service cloud.firestore {
         budgets: stateBudgets,
         recurring: stateRecurring,
         vouchers: stateVouchers,
+        favorites: stateFavorites,
         categories: CATEGORY_MAP
       };
     }
@@ -1941,7 +2066,6 @@ service cloud.firestore {
     }
 
     function saveState() {
-      ensureMonthlyRollover({ notify: false, saveAfter: false });
       saveLocalStateOnly();
       if (!isApplyingRemoteUpdate) {
         pushStateToCloud(false);
@@ -1951,20 +2075,20 @@ service cloud.firestore {
     function loadState() {
       try {
         const raw = localStorage.getItem('fp_full_state_v3');
-        if (!raw) {
-          ensureMonthlyRollover({ notify: false, saveAfter: false });
-          return;
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data.profile) stateProfile = { ...INITIAL_PROFILE, ...data.profile };
+          if (Array.isArray(data.cards) && data.cards.length) stateCards = data.cards;
+          if (Array.isArray(data.transactions)) stateTransactions = data.transactions;
+          if (Array.isArray(data.monthlyHistory)) stateMonthlyHistory = data.monthlyHistory;
+          if (Array.isArray(data.deletedMonths)) stateDeletedMonths = data.deletedMonths;
+          if (data.budgets) stateBudgets = { ...INITIAL_BUDGETS, ...data.budgets };
+          sanitizeLegacyMonths();
+          if (Array.isArray(data.recurring)) stateRecurring = data.recurring;
+          if (Array.isArray(data.vouchers)) stateVouchers = data.vouchers;
+          if (Array.isArray(data.favorites)) stateFavorites = data.favorites;
+          if (data.categories) CATEGORY_MAP = data.categories;
         }
-        const data = JSON.parse(raw);
-        if (data.profile) stateProfile = { ...INITIAL_PROFILE, ...data.profile };
-        if (Array.isArray(data.cards) && data.cards.length) stateCards = data.cards;
-        if (Array.isArray(data.transactions)) stateTransactions = data.transactions;
-        if (Array.isArray(data.monthlyHistory)) stateMonthlyHistory = data.monthlyHistory;
-        if (Array.isArray(data.deletedMonths)) stateDeletedMonths = data.deletedMonths;
-        if (data.budgets) stateBudgets = { ...INITIAL_BUDGETS, ...data.budgets };
-        if (Array.isArray(data.recurring)) stateRecurring = data.recurring;
-        if (Array.isArray(data.vouchers)) stateVouchers = data.vouchers;
-        if (data.categories) CATEGORY_MAP = data.categories;
       } catch (e) {}
       ensureMonthlyRollover({ notify: false, saveAfter: false });
     }
@@ -1984,7 +2108,7 @@ service cloud.firestore {
       if (!badge || !dot || !txt) return;
       txt.textContent = labelText;
       if (status === 'SYNCED') {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1.5 whitespace-nowrap';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1.5';
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500 cloud-dot-pulse';
         if (banner && bannerTitle && bannerDesc) {
           banner.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1';
@@ -1992,10 +2116,10 @@ service cloud.firestore {
           bannerDesc.textContent = '어느 기기에서든 수입·지출·카드·아기 지출을 수정하면 1초 이내에 다른 가족 기기에 자동 반영됩니다.';
         }
       } else if (status === 'SAVING') {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 transition flex items-center gap-1.5 whitespace-nowrap';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 transition flex items-center gap-1.5';
         dot.className = 'w-2 h-2 rounded-full bg-indigo-500 animate-ping';
       } else if (status === 'PERMISSION_DENIED') {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5 whitespace-nowrap';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5';
         dot.className = 'w-2 h-2 rounded-full bg-rose-500';
         if (banner && bannerTitle && bannerDesc) {
           banner.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950 space-y-1';
@@ -2003,7 +2127,7 @@ service cloud.firestore {
           bannerDesc.textContent = '데이터베이스는 생성되었으나 읽기/쓰기 권한이 잠겨 있습니다. 아래 [Firestore 규칙 탭 바로 열기]에서 allow read, write: if true; 로 게시해 주세요.';
         }
       } else {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1.5 whitespace-nowrap';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1.5';
         dot.className = 'w-2 h-2 rounded-full bg-amber-500';
       }
     }
@@ -2069,25 +2193,25 @@ service cloud.firestore {
       }
     }
 
-    function applyCloudPayloadString(payloadStr, remoteTs, remoteClient, forceApply = false) {
+    function applyCloudPayloadString(payloadStr, remoteTs, remoteClient) {
       if (!payloadStr) return;
-      if (!forceApply) {
-        if (remoteClient === DEVICE_CLIENT_ID && remoteTs <= lastCloudTimestamp) return;
-        if (remoteTs > 0 && remoteTs <= lastCloudTimestamp) return;
-      }
+      if (remoteClient === DEVICE_CLIENT_ID && remoteTs <= lastCloudTimestamp) return;
+      if (remoteTs > 0 && remoteTs <= lastCloudTimestamp) return;
       let didRollover = false;
       try {
         const data = JSON.parse(payloadStr);
         isApplyingRemoteUpdate = true;
-        lastCloudTimestamp = Math.max(lastCloudTimestamp, remoteTs || Date.now());
+        lastCloudTimestamp = remoteTs || Date.now();
         if (data.profile) stateProfile = { ...INITIAL_PROFILE, ...data.profile };
         if (Array.isArray(data.cards)) stateCards = data.cards;
         if (Array.isArray(data.transactions)) stateTransactions = data.transactions;
         if (Array.isArray(data.monthlyHistory)) stateMonthlyHistory = data.monthlyHistory;
         if (Array.isArray(data.deletedMonths)) stateDeletedMonths = data.deletedMonths;
         if (data.budgets) stateBudgets = { ...INITIAL_BUDGETS, ...data.budgets };
+        sanitizeLegacyMonths();
         if (Array.isArray(data.recurring)) stateRecurring = data.recurring;
         if (Array.isArray(data.vouchers)) stateVouchers = data.vouchers;
+        if (Array.isArray(data.favorites)) stateFavorites = data.favorites;
         if (data.categories) CATEGORY_MAP = data.categories;
 
         didRollover = ensureMonthlyRollover({ notify: true, saveAfter: false });
@@ -2103,7 +2227,7 @@ service cloud.firestore {
       }
     }
 
-    async function pullStateFromCloudRest(seedIfNotFound = false, forceApply = false) {
+    async function pullStateFromCloudRest(seedIfNotFound = false) {
       if (firestoreDocRef && firestoreGetDocFn) {
         try {
           const snap = await firestoreGetDocFn(firestoreDocRef);
@@ -2112,7 +2236,7 @@ service cloud.firestore {
           if (snap.exists()) {
             const d = snap.data();
             if (d && d.payloadJson) {
-              applyCloudPayloadString(d.payloadJson, Number(d.updatedAt || 0), d.updatedBy || '', forceApply);
+              applyCloudPayloadString(d.payloadJson, Number(d.updatedAt || 0), d.updatedBy || '');
             }
             updateCloudBadgeUI('SYNCED', '실시간 클라우드 연동됨');
             return true;
@@ -2137,7 +2261,7 @@ service cloud.firestore {
           if (json.fields && json.fields.payloadJson && json.fields.payloadJson.stringValue) {
             const rTs = Number((json.fields.updatedAt && json.fields.updatedAt.integerValue) || 0);
             const rBy = (json.fields.updatedBy && json.fields.updatedBy.stringValue) || '';
-            applyCloudPayloadString(json.fields.payloadJson.stringValue, rTs, rBy, forceApply);
+            applyCloudPayloadString(json.fields.payloadJson.stringValue, rTs, rBy);
           } else {
             updateCloudBadgeUI('SYNCED', '실시간 클라우드 연동됨');
           }
@@ -2161,6 +2285,12 @@ service cloud.firestore {
     }
 
     async function initFirebaseCloudSync() {
+      const fallbackTimer = setTimeout(() => {
+        if (!cloudApiReady && !cloudPermissionDenied) {
+          pullStateFromCloudRest(true);
+        }
+      }, 4500);
+
       try {
         const [{ initializeApp }, { getFirestore, doc, onSnapshot, setDoc, getDoc }] = await Promise.all([
           import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"),
@@ -2173,13 +2303,16 @@ service cloud.firestore {
         firestoreGetDocFn = getDoc;
 
         const initialSnap = await getDoc(firestoreDocRef);
+        clearTimeout(fallbackTimer);
         if (!initialSnap.exists()) {
           await pushStateToCloud(true);
         } else {
           const d = initialSnap.data();
           if (d && d.payloadJson) {
-            applyCloudPayloadString(d.payloadJson, Number(d.updatedAt || 0), d.updatedBy || '', true);
+            applyCloudPayloadString(d.payloadJson, Number(d.updatedAt || 0), d.updatedBy || '');
           }
+          cloudApiReady = true;
+          updateCloudBadgeUI('SYNCED', '실시간 클라우드 연동됨');
         }
 
         if (firestoreUnsubscribe) firestoreUnsubscribe();
@@ -2191,7 +2324,7 @@ service cloud.firestore {
             if (snapshot.exists()) {
               const data = snapshot.data();
               if (data && data.payloadJson) {
-                applyCloudPayloadString(data.payloadJson, Number(data.updatedAt || 0), data.updatedBy || '', false);
+                applyCloudPayloadString(data.payloadJson, Number(data.updatedAt || 0), data.updatedBy || '');
               }
             }
             updateCloudBadgeUI('SYNCED', '실시간 클라우드 연동됨');
@@ -2201,15 +2334,16 @@ service cloud.firestore {
               cloudPermissionDenied = true;
               updateCloudBadgeUI('PERMISSION_DENIED', '🔒 규칙(Rules) 허용 필요 (클릭하여 확인)');
             } else {
-              pullStateFromCloudRest(true, true);
+              pullStateFromCloudRest(true);
             }
           }
         );
       } catch (sdkErr) {
-        const ok = await pullStateFromCloudRest(true, true);
+        clearTimeout(fallbackTimer);
+        const ok = await pullStateFromCloudRest(true);
         if (ok && !cloudPollTimer) {
           cloudPollTimer = setInterval(() => {
-            if (cloudApiReady && !document.hidden) pullStateFromCloudRest(false, false);
+            if (cloudApiReady && !document.hidden) pullStateFromCloudRest(false);
           }, 5000);
         }
       }
@@ -2217,9 +2351,6 @@ service cloud.firestore {
 
     // Tab Navigation
     function switchTab(tabId) {
-      if (ensureMonthlyRollover({ notify: true, saveAfter: true })) {
-        renderAll();
-      }
       if (tabId === 'transactions') {
         const fd = document.getElementById('formDate');
         if (fd) fd.value = getTodayDateString();
@@ -2255,39 +2386,35 @@ service cloud.firestore {
 
     // Render Header & Dynamic Selects
     function renderHeaderProfile() {
+      computeDynamicBabyMetrics();
       const activeYm = getActiveDashboardYm();
       const realCurrentYm = getCurrentYearMonth();
       const koreanLabel = formatYearMonthKorean(activeYm);
       stateProfile.monthLabel = koreanLabel;
 
-      const mBadge = document.getElementById('headerMonthBadge');
-      if (mBadge) mBadge.textContent = koreanLabel;
+      document.getElementById('headerMonthBadge').textContent = koreanLabel;
+      ['dashActiveMonthLabel', 'cardsActiveMonthLabel', 'babyActiveMonthLabel', 'cfpActiveMonthLabel'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = koreanLabel;
+      });
 
-      const dashLabel = document.getElementById('dashActiveMonthLabel');
-      if (dashLabel) dashLabel.textContent = koreanLabel;
-
-      const cardsBadge = document.getElementById('cardsMonthBadge');
-      if (cardsBadge) cardsBadge.textContent = koreanLabel;
-
-      const babyBadge = document.getElementById('babyMonthBadge');
-      if (babyBadge) babyBadge.textContent = koreanLabel;
-
-      const cfpBadge = document.getElementById('cfpMonthBadge');
-      if (cfpBadge) cfpBadge.textContent = koreanLabel;
+      const isPastOrFuture = activeYm !== realCurrentYm;
+      ['#btnDashCurrMonth', '.btn-cards-curr-month', '.btn-baby-curr-month', '.btn-cfp-curr-month'].forEach(sel => {
+        document.querySelectorAll(sel).forEach(btn => {
+          if (isPastOrFuture) btn.classList.remove('hidden');
+          else btn.classList.add('hidden');
+        });
+      });
 
       const noticeBanner = document.getElementById('pastMonthNoticeBanner');
       const noticeText = document.getElementById('pastMonthNoticeText');
-      const sharedCurrBtns = document.querySelectorAll('.btn-shared-curr-month');
-
-      if (activeYm !== realCurrentYm) {
-        sharedCurrBtns.forEach(b => b.classList.remove('hidden'));
-        if (noticeBanner) noticeBanner.classList.remove('hidden');
-        if (noticeText) {
-          noticeText.textContent = `📌 현재 [${koreanLabel}] 과거 월 정산 내역을 조회 중입니다. (이번 달: ${formatYearMonthKorean(realCurrentYm)})`;
+      if (noticeBanner && noticeText) {
+        if (isPastOrFuture) {
+          noticeText.textContent = `현재 [${koreanLabel}] 과거/다른 월 정산 화면을 조회 중입니다. (현재 실제 달: ${formatYearMonthKorean(realCurrentYm)})`;
+          noticeBanner.classList.remove('hidden');
+        } else {
+          noticeBanner.classList.add('hidden');
         }
-      } else {
-        sharedCurrBtns.forEach(b => b.classList.add('hidden'));
-        if (noticeBanner) noticeBanner.classList.add('hidden');
       }
 
       const ddayPart = stateProfile.child2Dday && stateProfile.child2Dday.trim()
@@ -2305,10 +2432,12 @@ service cloud.firestore {
     }
 
     function populateDynamicFormSelects() {
+      const hName = stateProfile.husband || '병하';
+      const wName = stateProfile.wife || '유진';
       const owners = [
         { val: '가족공통', label: '가족공통' },
-        { val: '남편', label: stateProfile.husband },
-        { val: '아내', label: stateProfile.wife },
+        { val: hName, label: hName },
+        { val: wName, label: wName },
         { val: '첫째', label: `첫째 (${stateProfile.child1Name})` },
         { val: '둘째', label: `둘째 (${stateProfile.child2Name})` },
         { val: '정부지원금', label: '정부지원금/바우처' }
@@ -2319,14 +2448,36 @@ service cloud.firestore {
         if (!el) return;
         const prev = el.value;
         el.innerHTML = owners.map(o => `<option value="${o.val}">${o.label}</option>`).join('');
-        if (prev) el.value = prev;
+        if (prev && Array.from(el.options).some(o => o.value === prev)) el.value = prev;
       });
+
+      const newCardOwnerEl = document.getElementById('newCardOwner');
+      if (newCardOwnerEl) {
+        const prev = newCardOwnerEl.value;
+        newCardOwnerEl.innerHTML = `
+          <option value="${hName}">${hName} 카드</option>
+          <option value="${wName}">${wName} 카드</option>
+          <option value="가족공통">가족공통 카드</option>
+        `;
+        if (prev && Array.from(newCardOwnerEl.options).some(o => o.value === prev)) newCardOwnerEl.value = prev;
+      }
+
+      const editCardOwnerEl = document.getElementById('editCardOwner');
+      if (editCardOwnerEl) {
+        const prev = editCardOwnerEl.value;
+        editCardOwnerEl.innerHTML = `
+          <option value="${hName}">${hName}</option>
+          <option value="${wName}">${wName}</option>
+          <option value="가족공통">가족공통</option>
+        `;
+        if (prev && Array.from(editCardOwnerEl.options).some(o => o.value === prev)) editCardOwnerEl.value = prev;
+      }
 
       updateMethodOptions('formPayMode', 'formMethodName');
       updateMethodOptions('editTxPayMode', 'editTxMethodName');
       updateMethodOptions('recPayMode', 'recMethodName');
 
-      const cats = currentFormType === 'INCOME' ? ['수입'] : ['고정지출', '변동지출', '첫째', '둘째', '부부 개인'];
+      const cats = currentFormType === 'INCOME' ? ['수입'] : ['고정지출', '변동지출', '첫째', '둘째'];
       const formCat = document.getElementById('formCategory');
       if (formCat) {
         const prev = formCat.value;
@@ -2337,30 +2488,27 @@ service cloud.firestore {
 
       const editCat = document.getElementById('editTxCategory');
       if (editCat) {
-        const allCats = ['고정지출', '변동지출', '첫째', '둘째', '부부 개인', '수입'];
+        const allCats = ['고정지출', '변동지출', '첫째', '둘째', '수입'];
         const prev = editCat.value;
         editCat.innerHTML = allCats.map(c => `<option value="${c}">${c}</option>`).join('');
         if (allCats.includes(prev)) editCat.value = prev;
         updateSubcategorySelect('editTxCategory', 'editTxSubcategory');
       }
 
-      // Filter Month dropdown on Transactions tab
       const fMonth = document.getElementById('filterTxMonth');
       if (fMonth) {
-        const prev = fMonth.value || 'ALL';
-        const realYm = getCurrentYearMonth();
-        const ymSet = new Set([realYm]);
-        stateTransactions.forEach(t => {
+        const prev = fMonth.value;
+        const monthsSet = new Set([getCurrentYearMonth(), getActiveDashboardYm()]);
+        (stateTransactions || []).forEach(t => {
           const ym = (t.date || '').slice(0, 7);
-          if (ym) ymSet.add(ym);
+          if (ym && !EXCLUDED_LEGACY_MONTHS.includes(ym)) monthsSet.add(ym);
         });
-        const sortedYms = Array.from(ymSet).sort((a, b) => b.localeCompare(a));
-        fMonth.innerHTML = `<option value="ALL">전체 연월</option>` +
-          sortedYms.map(ym => `<option value="${ym}">${ym === realYm ? `${ym} (이번 달)` : ym}</option>`).join('');
-        if (Array.from(fMonth.options).some(o => o.value === prev)) fMonth.value = prev;
+        const sortedMonths = Array.from(monthsSet).sort((a, b) => b.localeCompare(a));
+        fMonth.innerHTML = `<option value="ALL">전체 기간</option>` +
+          sortedMonths.map(ym => `<option value="${ym}">${formatYearMonthKorean(ym)}</option>`).join('');
+        if (prev && Array.from(fMonth.options).some(o => o.value === prev)) fMonth.value = prev;
       }
 
-      // Filter Method & Category dropdowns
       const fMethod = document.getElementById('filterTxMethod');
       if (fMethod) {
         const prev = fMethod.value;
@@ -2372,7 +2520,7 @@ service cloud.firestore {
       const fCat = document.getElementById('filterTxCategory');
       if (fCat) {
         const prev = fCat.value;
-        const allCats = ['고정지출', '변동지출', '첫째', '둘째', '부부 개인', '수입'];
+        const allCats = ['고정지출', '변동지출', '첫째', '둘째', '수입'];
         fCat.innerHTML = `<option value="ALL">모든 카테고리</option>` + allCats.map(c => `<option value="${c}">${c}</option>`).join('');
         if (prev) fCat.value = prev;
       }
@@ -2415,8 +2563,9 @@ service cloud.firestore {
           currentFormType = 'EXPENSE';
           document.getElementById('btnFormTypeExpense').className = 'py-2 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs transition';
           document.getElementById('btnFormTypeIncome').className = 'py-2 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
-          const cats = ['고정지출', '변동지출', '첫째', '둘째', '부부 개인'];
+          const cats = ['고정지출', '변동지출', '첫째', '둘째'];
           catEl.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+          toggleCardExtraOptions();
         } else if (!isMainForm) {
           const editTypeEl = document.getElementById('editTxType');
           if (editTypeEl && editTypeEl.value === 'INCOME') editTypeEl.value = 'EXPENSE';
@@ -2430,7 +2579,7 @@ service cloud.firestore {
         }
       } else {
         if (catEl.value === '첫째' || catEl.value === '둘째') {
-          const fallbackCat = (ownerVal === '남편' || ownerVal === '아내') ? '부부 개인' : '변동지출';
+          const fallbackCat = '변동지출';
           if (Array.from(catEl.options).some(o => o.value === fallbackCat)) {
             catEl.value = fallbackCat;
             updateSubcategorySelect(catSelectId, subSelectId);
@@ -2450,15 +2599,32 @@ service cloud.firestore {
       updateSubcategorySelect(catSelectId, subSelectId);
     }
 
-    // Dashboard Rendering (Scoped strictly to Active Month!)
+    // Dashboard Rendering (Scoped strictly to Active Month)
     function renderDashboard() {
+      const activeYm = getActiveDashboardYm();
       const monthTxs = getActiveMonthTransactions();
       const incomes = monthTxs.filter(t => t.type === 'INCOME');
       const expenses = monthTxs.filter(t => t.type === 'EXPENSE');
 
+      const hName = stateProfile.husband || '병하';
+      const wName = stateProfile.wife || '유진';
+
+      // Recurring Monthly Prompt Banner check
+      const recBanner = document.getElementById('recurringPromptBanner');
+      const recText = document.getElementById('recurringPromptText');
+      if (recBanner && recText) {
+        const hasRecurringInMonth = monthTxs.some(t => (t.title || '').startsWith('[정기]'));
+        if (!hasRecurringInMonth && stateRecurring.length > 0 && dismissedRecurringPromptYm !== activeYm) {
+          recText.textContent = `${formatYearMonthKorean(activeYm)} 정기 급여·관리비(${stateRecurring.length}건)가 아직 등록되지 않았습니다. 지금 한 번에 반영할까요?`;
+          recBanner.classList.remove('hidden');
+        } else {
+          recBanner.classList.add('hidden');
+        }
+      }
+
       const totalIncome = incomes.reduce((s, t) => s + t.amount, 0);
-      const husbandInc = incomes.filter(t => t.owner === '남편').reduce((s, t) => s + t.amount, 0);
-      const wifeInc = incomes.filter(t => t.owner === '아내').reduce((s, t) => s + t.amount, 0);
+      const husbandInc = incomes.filter(t => t.owner === hName || t.owner === '남편').reduce((s, t) => s + t.amount, 0);
+      const wifeInc = incomes.filter(t => t.owner === wName || t.owner === '아내').reduce((s, t) => s + t.amount, 0);
       const govInc = incomes.filter(t => t.owner === '정부지원금').reduce((s, t) => s + t.amount, 0);
 
       const totalExpense = expenses.reduce((s, t) => s + t.amount, 0);
@@ -2476,7 +2642,7 @@ service cloud.firestore {
 
       document.getElementById('kpiTotalIncome').textContent = formatKRW(totalIncome);
       document.getElementById('kpiIncomeBreakdown').textContent =
-        `${stateProfile.husband} ${formatKRW(husbandInc)} · ${stateProfile.wife} ${formatKRW(wifeInc)} · 지원금 ${formatKRW(govInc)}`;
+        `${hName} ${formatKRW(husbandInc)} · ${wName} ${formatKRW(wifeInc)} · 지원금 ${formatKRW(govInc)}`;
 
       document.getElementById('kpiTotalExpense').textContent = formatKRW(totalExpense);
       document.getElementById('kpiExpenseRatioBadge').textContent = `수입 대비 ${expRate}%`;
@@ -2491,8 +2657,8 @@ service cloud.firestore {
       document.getElementById('kpiBabySplitText').textContent =
         `첫째(${stateProfile.child1Name}) ${formatKRW(firstExp)} · 둘째(${stateProfile.child2Name}) ${formatKRW(secondExp)}`;
 
-      // Render Budget Traffic Lights
-      const budgetCats = ['고정지출', '변동지출', '첫째', '둘째', '부부 개인'];
+      // Render Budget Traffic Lights (4 Expense Categories)
+      const budgetCats = ['고정지출', '변동지출', '첫째', '둘째'];
       const bGrid = document.getElementById('budgetTrafficLightGrid');
       bGrid.innerHTML = budgetCats.map(cat => {
         const spent = expenses.filter(t => t.category === cat || ((cat === '첫째' || cat === '둘째') && t.owner === cat)).reduce((s, t) => s + t.amount, 0);
@@ -2521,51 +2687,180 @@ service cloud.firestore {
         `;
       }).join('');
 
-      // Couple Comparison Bars
+      // Couple Income Contribution + '가족공통' / '병하' / '유진' / '다민' / '뽀미' Expense Breakdown
       const hShare = (husbandInc + wifeInc) > 0 ? Math.round((husbandInc / (husbandInc + wifeInc)) * 100) : 50;
       const wShare = 100 - hShare;
+      const c1Name = stateProfile.child1Name || '다민';
+      const c2Name = stateProfile.child2Name || '뽀미';
+
+      const headingEl = document.getElementById('coupleComparisonHeading');
+      if (headingEl) {
+        headingEl.textContent = `⚖️ 맞벌이 부부 수입 기여도 & 귀속별(가족공통·${hName}·${wName}·${c1Name}·${c2Name}) 지출 현황`;
+      }
+
+      const familyCommonExp = expenses.filter(t => t.owner === '가족공통' && t.category !== '첫째' && t.category !== '둘째').reduce((s, t) => s + t.amount, 0);
+      const byunghaExp = expenses.filter(t => (t.owner === hName || t.owner === '남편') && t.category !== '첫째' && t.category !== '둘째').reduce((s, t) => s + t.amount, 0);
+      const yujinExp = expenses.filter(t => (t.owner === wName || t.owner === '아내') && t.category !== '첫째' && t.category !== '둘째').reduce((s, t) => s + t.amount, 0);
+      const ownerBaseTotal = familyCommonExp + byunghaExp + yujinExp + firstExp + secondExp;
+      const commonPct = ownerBaseTotal > 0 ? Math.round((familyCommonExp / ownerBaseTotal) * 100) : 0;
+      const byunghaPct = ownerBaseTotal > 0 ? Math.round((byunghaExp / ownerBaseTotal) * 100) : 0;
+      const yujinPct = ownerBaseTotal > 0 ? Math.round((yujinExp / ownerBaseTotal) * 100) : 0;
+      const child1Pct = ownerBaseTotal > 0 ? Math.round((firstExp / ownerBaseTotal) * 100) : 0;
+      const child2Pct = ownerBaseTotal > 0 ? Math.round((secondExp / ownerBaseTotal) * 100) : 0;
+
       document.getElementById('coupleComparisonBox').innerHTML = `
         <div class="space-y-1">
           <div class="flex justify-between text-xs font-bold">
-            <span class="text-indigo-700">${stateProfile.husband} 수입 (${hShare}%) · ${formatKRW(husbandInc)}</span>
-            <span class="text-purple-700">${stateProfile.wife} 수입 (${wShare}%) · ${formatKRW(wifeInc)}</span>
+            <span class="text-indigo-700">${hName} 수입 (${hShare}%) · ${formatKRW(husbandInc)}</span>
+            <span class="text-purple-700">${wName} 수입 (${wShare}%) · ${formatKRW(wifeInc)}</span>
           </div>
           <div class="w-full h-3 rounded-full bg-purple-200 overflow-hidden flex">
             <div class="bg-indigo-600 h-full" style="width:${hShare}%"></div>
           </div>
         </div>
+
+        <div class="pt-2 border-t border-slate-100 space-y-2">
+          <div class="text-[11px] font-bold text-slate-600">👨‍👩‍👧‍👦 귀속 대상별 지출 요약 (가족공통 · ${hName} · ${wName} · ${c1Name} · ${c2Name})</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mob-grid-2">
+            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <div class="flex items-center justify-between gap-1 text-[11px] font-bold text-emerald-800 whitespace-nowrap">
+                <span>👨‍👩‍👧‍👦 가족공통</span>
+                <span>${commonPct}%</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">${formatKRW(familyCommonExp)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80">
+              <div class="flex items-center justify-between gap-1 text-[11px] font-bold text-indigo-800 whitespace-nowrap">
+                <span>👨 ${hName}</span>
+                <span>${byunghaPct}%</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">${formatKRW(byunghaExp)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200/80">
+              <div class="flex items-center justify-between gap-1 text-[11px] font-bold text-purple-800 whitespace-nowrap">
+                <span>👩 ${wName}</span>
+                <span>${yujinPct}%</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">${formatKRW(yujinExp)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sky-50/70 border border-sky-200/80">
+              <div class="flex items-center justify-between gap-1 text-[11px] font-bold text-sky-800 whitespace-nowrap">
+                <span>👦 ${c1Name}</span>
+                <span>${child1Pct}%</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">${formatKRW(firstExp)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+              <div class="flex items-center justify-between gap-1 text-[11px] font-bold text-amber-800 whitespace-nowrap">
+                <span>👶 ${c2Name}</span>
+                <span>${child2Pct}%</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">${formatKRW(secondExp)}</div>
+            </div>
+          </div>
+        </div>
       `;
+
+      // Render Shared Living Expense Settlement Calculator
+      renderCoupleSettlement(expenses, husbandInc, wifeInc);
 
       // Recent 6 rows for Active Month
       const sorted = [...monthTxs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-      const recentEl = document.getElementById('dashboardRecentList');
+      const recentBody = document.getElementById('dashboardRecentList');
       if (sorted.length === 0) {
-        recentEl.innerHTML = `
-          <tr>
-            <td colspan="7" class="py-6 px-3 text-center text-xs text-slate-500">
-              <strong>${formatYearMonthKorean(getActiveDashboardYm())}</strong>에 아직 등록된 내역이 없습니다. [✍️ 내역/등록] 탭에서 첫 내역을 입력하거나 고정내역을 일괄 등록해 보세요!
-            </td>
-          </tr>
-        `;
+        recentBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">${formatYearMonthKorean(activeYm)}에 등록된 수입/지출 내역이 아직 없습니다.</td></tr>`;
       } else {
-        recentEl.innerHTML = sorted.map(t => buildTransactionRowHtml(t)).join('');
+        recentBody.innerHTML = sorted.map(t => buildTransactionRowHtml(t)).join('');
       }
 
       renderDashboardCharts(expenses, cardExp, cashExp);
     }
 
+    function renderCoupleSettlement(expenses, husbandInc, wifeInc) {
+      const box = document.getElementById('coupleSettlementBox');
+      if (!box) return;
+      const hName = stateProfile.husband || '병하';
+      const wName = stateProfile.wife || '유진';
+
+      const sharedTxs = expenses.filter(t => ['가족공통', '첫째', '둘째'].includes(t.owner) || ['첫째', '둘째'].includes(t.category));
+      const totalShared = sharedTxs.reduce((s, t) => s + t.amount, 0);
+
+      let byunghaPaid = 0;
+      let yujinPaid = 0;
+      sharedTxs.forEach(t => {
+        if (t.payMode === 'CARD') {
+          const cardObj = stateCards.find(c => c.name === t.methodName);
+          if (cardObj && (cardObj.owner === hName || cardObj.owner === '남편')) {
+            byunghaPaid += t.amount;
+          } else if (cardObj && (cardObj.owner === wName || cardObj.owner === '아내')) {
+            yujinPaid += t.amount;
+          } else {
+            byunghaPaid += Math.round(t.amount / 2);
+            yujinPaid += t.amount - Math.round(t.amount / 2);
+          }
+        } else {
+          byunghaPaid += Math.round(t.amount / 2);
+          yujinPaid += t.amount - Math.round(t.amount / 2);
+        }
+      });
+
+      let hRatio = 0.5;
+      if (settlementSplitMode === 'INCOME' && (husbandInc + wifeInc) > 0) {
+        hRatio = husbandInc / (husbandInc + wifeInc);
+      }
+      const wRatio = 1 - hRatio;
+      const byunghaShouldPay = Math.round(totalShared * hRatio);
+      const yujinShouldPay = totalShared - byunghaShouldPay;
+      const diff = byunghaPaid - byunghaShouldPay;
+
+      let resultHeadline = '✅ 정산 차액이 0원입니다.';
+      let resultSub = '부부 공동생활비 분담 비율이 정확히 일치합니다.';
+      if (diff > 500) {
+        resultHeadline = `💸 ${wName} → ${hName}에게 ${formatKRW(diff)} 이체`;
+        resultSub = `${hName}님이 목표 분담액보다 ${formatKRW(diff)} 더 결제했습니다.`;
+      } else if (diff < -500) {
+        resultHeadline = `💸 ${hName} → ${wName}에게 ${formatKRW(Math.abs(diff))} 이체`;
+        resultSub = `${wName}님이 목표 분담액보다 ${formatKRW(Math.abs(diff))} 더 결제했습니다.`;
+      }
+
+      box.innerHTML = `
+        <div class="p-3 rounded-xl bg-white border border-slate-200/90 space-y-1">
+          <div class="text-[11px] font-bold text-slate-500">공동·육아 지출 총액 (분담비율 ${Math.round(hRatio * 100)}:${Math.round(wRatio * 100)})</div>
+          <div class="text-base font-extrabold text-slate-900">${formatKRW(totalShared)}</div>
+          <div class="text-[11px] text-slate-500">${hName} 부담목표 ${formatKRW(byunghaShouldPay)} · ${wName} 부담목표 ${formatKRW(yujinShouldPay)}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200/90 space-y-1">
+          <div class="text-[11px] font-bold text-slate-500">실제 카드·계좌 결제 부담액</div>
+          <div class="text-xs font-extrabold text-indigo-700">${hName} 실결제: ${formatKRW(byunghaPaid)}</div>
+          <div class="text-xs font-extrabold text-purple-700">${wName} 실결제: ${formatKRW(yujinPaid)}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-indigo-600 text-white space-y-1 flex flex-col justify-center">
+          <div class="text-[11px] font-bold text-indigo-200">월말 최종 정산 결과</div>
+          <div class="text-sm font-extrabold">${resultHeadline}</div>
+          <div class="text-[10px] text-indigo-100">${resultSub}</div>
+        </div>
+      `;
+    }
+
     function getExpenseMemberBucket(t) {
-      if (t.category === '첫째' || t.owner === '첫째') return '첫째';
-      if (t.category === '둘째' || t.owner === '둘째') return '둘째';
-      if (t.owner === '남편' || t.subcategory === '남편 용돈') return '남편';
-      if (t.owner === '아내' || t.subcategory === '아내 용돈') return '아내';
-      return '공통';
+      const hName = stateProfile.husband || '병하';
+      const wName = stateProfile.wife || '유진';
+      const c1Name = stateProfile.child1Name || '다민';
+      const c2Name = stateProfile.child2Name || '뽀미';
+      if (t.category === '첫째' || t.owner === '첫째' || t.owner === c1Name) return c1Name;
+      if (t.category === '둘째' || t.owner === '둘째' || t.owner === c2Name) return c2Name;
+      if (t.owner === hName || t.owner === '남편') return hName;
+      if (t.owner === wName || t.owner === '아내') return wName;
+      return '가족공통';
     }
 
     function renderDashboardCharts(expenses, cardExp, cashExp) {
-      // 1. 구성원별 지출 원그래프 (남편, 아내, 첫째, 둘째, 공통 5가지 항목)
-      const memberLabels = ['남편', '아내', '첫째', '둘째', '공통'];
-      const memberTotals = { '남편': 0, '아내': 0, '첫째': 0, '둘째': 0, '공통': 0 };
+      const hName = stateProfile.husband || '병하';
+      const wName = stateProfile.wife || '유진';
+      const c1Name = stateProfile.child1Name || '다민';
+      const c2Name = stateProfile.child2Name || '뽀미';
+      const memberLabels = [hName, wName, c1Name, c2Name, '가족공통'];
+      const memberTotals = { [hName]: 0, [wName]: 0, [c1Name]: 0, [c2Name]: 0, '가족공통': 0 };
       expenses.forEach(t => {
         const bucket = getExpenseMemberBucket(t);
         memberTotals[bucket] = (memberTotals[bucket] || 0) + t.amount;
@@ -2607,7 +2902,6 @@ service cloud.firestore {
         });
       }
 
-      // 2. 지출 카테고리의 세부 항목별 원그래프
       const subMap = {};
       expenses.forEach(t => {
         const subName = (t.subcategory || t.category || '기타').trim();
@@ -2692,8 +2986,11 @@ service cloud.firestore {
       const isInc = t.type === 'INCOME';
       const amtClass = isInc ? 'text-emerald-600 font-extrabold' : 'text-rose-600 font-extrabold';
       const sign = isInc ? '+' : '-';
+      const exclBadge = t.excludeFromCardPerf
+        ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">실적제외</span>`
+        : '';
       const methodBadge = t.payMode === 'CARD'
-        ? `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold">💳 ${t.methodName}</span>`
+        ? `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold">💳 ${t.methodName}</span>${exclBadge}`
         : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">💵 ${t.methodName}</span>`;
       return `
         <tr class="hover:bg-slate-50/80 transition">
@@ -2711,8 +3008,76 @@ service cloud.firestore {
       `;
     }
 
+    function renderFavoritePresetsBar() {
+      const bar = document.getElementById('favoritePresetsBar');
+      if (!bar) return;
+      bar.innerHTML = stateFavorites.map(f => `
+        <div class="inline-flex items-center rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-[11px] font-bold transition">
+          <button type="button" onclick="applyFavoritePreset('${f.id}')" class="px-2.5 py-1 whitespace-nowrap">
+            ${f.label}${f.amount > 0 ? ` (${formatComma(f.amount)}원)` : ''}
+          </button>
+          <button type="button" onclick="deleteFavoritePreset('${f.id}')" class="pr-1.5 pl-0.5 text-amber-700/70 hover:text-rose-600 font-bold" title="즐겨찾기 삭제">×</button>
+        </div>
+      `).join('');
+    }
+
+    window.applyFavoritePreset = function(favId) {
+      const fav = stateFavorites.find(f => f.id === favId);
+      if (!fav) return;
+      currentFormType = 'EXPENSE';
+      document.getElementById('btnFormTypeExpense').className = 'py-2 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs transition';
+      document.getElementById('btnFormTypeIncome').className = 'py-2 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+      populateDynamicFormSelects();
+
+      document.getElementById('formDate').value = getTodayDateString();
+      if (Array.from(document.getElementById('formOwner').options).some(o => o.value === fav.owner)) {
+        document.getElementById('formOwner').value = fav.owner;
+      }
+      document.getElementById('formPayMode').value = fav.payMode || 'CARD';
+      updateMethodOptions('formPayMode', 'formMethodName');
+      toggleCardExtraOptions();
+      if (Array.from(document.getElementById('formMethodName').options).some(o => o.value === fav.methodName)) {
+        document.getElementById('formMethodName').value = fav.methodName;
+      }
+      if (Array.from(document.getElementById('formCategory').options).some(o => o.value === fav.category)) {
+        document.getElementById('formCategory').value = fav.category;
+        updateSubcategorySelect('formCategory', 'formSubcategory');
+      }
+      if (Array.from(document.getElementById('formSubcategory').options).some(o => o.value === fav.subcategory)) {
+        document.getElementById('formSubcategory').value = fav.subcategory;
+      }
+      document.getElementById('formTitle').value = fav.title || fav.label;
+      const amtEl = document.getElementById('formAmount');
+      if (fav.amount > 0) {
+        amtEl.value = formatComma(fav.amount);
+      } else {
+        amtEl.value = '';
+      }
+      amtEl.focus();
+      showToast(`⭐ '${fav.label}' 즐겨찾기 적용 완료! 금액만 확인 후 저장하세요.`);
+    };
+
+    window.deleteFavoritePreset = function(favId) {
+      stateFavorites = stateFavorites.filter(f => f.id !== favId);
+      saveState();
+      renderFavoritePresetsBar();
+    };
+
+    function toggleCardExtraOptions() {
+      const modeEl = document.getElementById('formPayMode');
+      const wrap = document.getElementById('cardExtraOptionsWrap');
+      if (!modeEl || !wrap) return;
+      if (modeEl.value === 'CARD' && currentFormType === 'EXPENSE') {
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
     // Full Transactions Tab
     function renderTransactionsTab() {
+      renderFavoritePresetsBar();
+      toggleCardExtraOptions();
       const fMonth = document.getElementById('filterTxMonth') ? document.getElementById('filterTxMonth').value : 'ALL';
       const fType = document.getElementById('filterTxType').value;
       const fMethod = document.getElementById('filterTxMethod').value;
@@ -2743,7 +3108,7 @@ service cloud.firestore {
       }
     }
 
-    // Monthly Cumulative Tab (Preserves archived previous months + active current month)
+    // Monthly Cumulative Tab
     function getMergedMonthlyDataset() {
       sanitizeLegacyMonths();
       const map = {};
@@ -2753,22 +3118,11 @@ service cloud.firestore {
         }
       });
 
-      const realCurrentYm = getCurrentYearMonth();
       const txByMonth = {};
       stateTransactions.forEach(t => {
         const ym = (t.date || '').slice(0, 7);
         if (!ym || stateDeletedMonths.includes(ym)) return;
-        if (!txByMonth[ym]) {
-          txByMonth[ym] = {
-            month: ym,
-            income: 0,
-            expense: 0,
-            card: 0,
-            first: 0,
-            second: 0,
-            memo: ym < realCurrentYm ? `${formatYearMonthKorean(ym)} 마감 누적 기록` : `${formatYearMonthKorean(ym)} 실시간 집계`
-          };
-        }
+        if (!txByMonth[ym]) txByMonth[ym] = { month: ym, income: 0, expense: 0, card: 0, first: 0, second: 0, memo: '가계부 실시간 집계' };
         if (t.type === 'INCOME') txByMonth[ym].income += t.amount;
         else {
           txByMonth[ym].expense += t.amount;
@@ -2781,21 +3135,14 @@ service cloud.firestore {
       Object.keys(txByMonth).forEach(ym => {
         if (!map[ym]) map[ym] = txByMonth[ym];
         else {
-          map[ym] = { ...txByMonth[ym], memo: map[ym].memo || txByMonth[ym].memo };
+          const prevMemo = map[ym].memo || '가계부 실시간 집계';
+          map[ym] = { ...txByMonth[ym], memo: prevMemo, isArchived: map[ym].isArchived };
         }
       });
 
-      // Include current calendar month row even if 0 transactions yet
-      if (!map[realCurrentYm] && !stateDeletedMonths.includes(realCurrentYm)) {
-        map[realCurrentYm] = {
-          month: realCurrentYm,
-          income: 0,
-          expense: 0,
-          card: 0,
-          first: 0,
-          second: 0,
-          memo: `${formatYearMonthKorean(realCurrentYm)} 진행 중`
-        };
+      const curYm = getCurrentYearMonth();
+      if (!map[curYm] && !stateDeletedMonths.includes(curYm)) {
+        map[curYm] = { month: curYm, income: 0, expense: 0, card: 0, first: 0, second: 0, memo: `${formatYearMonthKorean(curYm)} 진행 중` };
       }
 
       return Object.values(map).sort((a, b) => a.month.localeCompare(b.month));
@@ -2835,18 +3182,17 @@ service cloud.firestore {
       document.getElementById('cumTotalBaby').textContent = formatKRW(sumBaby);
       document.getElementById('cumBabyAvg').textContent = `월평균 ${formatKRW(Math.round(sumBaby / count))}`;
 
-      const realCurrentYm = getCurrentYearMonth();
       const tbody = document.getElementById('monthlyHistoryTableBody');
+      const curYm = getCurrentYearMonth();
       tbody.innerHTML = rows.map(r => {
         const sav = r.income - r.expense;
         const rate = r.income > 0 ? Math.round((sav / r.income) * 100) : 0;
-        const isCurrent = r.month === realCurrentYm;
-        const monthTag = isCurrent
-          ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">이번 달</span>`
-          : `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">누적보관</span>`;
+        const statusBadge = r.month < curYm
+          ? `<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold">누적보관</span>`
+          : `<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">이번 달</span>`;
         return `
           <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">${r.month}${monthTag}</td>
+            <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">${r.month}${statusBadge}</td>
             <td class="py-2.5 px-3 text-right font-bold text-emerald-700 whitespace-nowrap">${formatKRW(r.income)}</td>
             <td class="py-2.5 px-3 text-right font-bold text-rose-600 whitespace-nowrap">${formatKRW(r.expense)}</td>
             <td class="py-2.5 px-3 text-right font-extrabold text-indigo-700 whitespace-nowrap">${formatKRW(sav)} (${rate}%)</td>
@@ -2863,13 +3209,9 @@ service cloud.firestore {
         `;
       }).join('');
 
-      // Sliding window pagination for charts
       const totalMonths = rows.length;
       const winSize = monthlyChartWindowSize === 'ALL' ? Math.max(1, totalMonths) : Number(monthlyChartWindowSize) || 6;
       const maxOffset = Math.max(0, totalMonths - winSize);
-      if (!monthlyChartUserPaged) {
-        monthlyChartOffset = maxOffset;
-      }
       if (monthlyChartOffset > maxOffset) monthlyChartOffset = maxOffset;
       if (monthlyChartOffset < 0) monthlyChartOffset = 0;
 
@@ -2936,7 +3278,7 @@ service cloud.firestore {
       }
     }
 
-    // Cards & Performance Tracker Tab (Scoped to Active Month!)
+    // Cards & Performance Tracker Tab (Scoped to Active Month, Excludes excludeFromCardPerf)
     function renderCardsTab() {
       const activeYm = getActiveDashboardYm();
       const koreanLabel = formatYearMonthKorean(activeYm);
@@ -2944,7 +3286,9 @@ service cloud.firestore {
       const grid = document.getElementById('cardTrackerGrid');
 
       grid.innerHTML = stateCards.map((c, idx) => {
-        const spent = expenses.filter(t => t.methodName === c.name).reduce((s, t) => s + t.amount, 0);
+        const cardAllTxs = expenses.filter(t => t.methodName === c.name);
+        const spent = cardAllTxs.filter(t => !t.excludeFromCardPerf).reduce((s, t) => s + t.amount, 0);
+        const excludedAmt = cardAllTxs.filter(t => t.excludeFromCardPerf).reduce((s, t) => s + t.amount, 0);
         const pct = c.target > 0 ? Math.round((spent / c.target) * 100) : 0;
         const remain = Math.max(0, c.target - spent);
         const isSwapSel = selectedSwapCardIndex === idx;
@@ -2973,8 +3317,9 @@ service cloud.firestore {
 
             <div class="flex items-baseline justify-between">
               <div>
-                <span class="text-[11px] text-slate-400">${koreanLabel} 사용액</span>
+                <span class="text-[11px] text-slate-400">${koreanLabel} 실적 인정 사용액</span>
                 <div class="text-lg font-extrabold text-slate-900">${formatKRW(spent)}</div>
+                ${excludedAmt > 0 ? `<div class="text-[10px] font-bold text-amber-700">※ 전월 실적 제외 결제분: ${formatKRW(excludedAmt)}</div>` : ''}
               </div>
               <div class="text-right">
                 <span class="text-[11px] text-slate-400">목표 실적 (${pct}% 달성)</span>
@@ -2987,7 +3332,7 @@ service cloud.firestore {
             </div>
 
             <div class="text-[11px] font-semibold ${remain === 0 ? 'text-emerald-700' : 'text-amber-700'}">
-              ${remain === 0 ? `✅ ${koreanLabel} 실적 목표 달성 완료! 추가 지출은 다른 실적이 부족한 카드로 분산하세요.` : `⚡ ${koreanLabel} 실적 달성까지 ${formatKRW(remain)} 남았습니다.`}
+              ${remain === 0 ? '✅ 전월 실적 목표 달성 완료! 추가 지출은 다른 실적이 부족한 카드로 분산하세요.' : `⚡ 실적 달성까지 ${formatKRW(remain)} 남았습니다.`}
             </div>
           </div>
         `;
@@ -3019,11 +3364,10 @@ service cloud.firestore {
         });
       });
 
-      // Render Vouchers (Cumulative across all months since vouchers are multi-month grants)
       const vGrid = document.getElementById('voucherTrackerGrid');
       vGrid.innerHTML = stateVouchers.map(v => {
         const linkedTxUsed = stateTransactions
-          .filter(t => t.type === 'EXPENSE' && (t.methodName === v.linkMethod || (v.linkMethod === '현금' && t.payMode === 'CASH' && (t.category === '둘째' || t.owner === '둘째'))))
+          .filter(t => t.type === 'EXPENSE' && (t.methodName === v.linkMethod || (v.linkMethod === '현금' && t.payMode === 'CASH' && t.category === '둘째')))
           .reduce((s, t) => s + t.amount, 0);
         const totalUsed = (v.manualUsed || 0) + linkedTxUsed;
         const remain = Math.max(0, v.grant - totalUsed);
@@ -3045,7 +3389,7 @@ service cloud.firestore {
             <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
               <div class="bg-amber-500 h-full rounded-full" style="width:${Math.min(100, pct)}%"></div>
             </div>
-            <div class="text-[10px] text-slate-500">기사용 ${formatKRW(v.manualUsed)} + 가계부 누적 차감 ${formatKRW(linkedTxUsed)} (${pct}% 소진)</div>
+            <div class="text-[10px] text-slate-500">기사용 ${formatKRW(v.manualUsed)} + 가계부 연동 차감 ${formatKRW(linkedTxUsed)} (${pct}% 소진)</div>
           </div>
         `;
       }).join('');
@@ -3080,15 +3424,14 @@ service cloud.firestore {
       renderAll();
     };
 
-    // Baby Expense Tracker Tab (Scoped to Active Month!)
+    // Baby Expense Tracker Tab (Scoped to Active Month)
     function renderBabyTrackerTab() {
       renderSingleChildTracker('첫째', 'firstChildTotalAmount', 'firstChildSubGrid', 'firstChildTxTable', 'sky');
       renderSingleChildTracker('둘째', 'secondChildTotalAmount', 'secondChildSubGrid', 'secondChildTxTable', 'amber');
     }
 
     function renderSingleChildTracker(catKey, totalElId, gridElId, tableElId, colorTheme) {
-      const monthTxs = getActiveMonthTransactions();
-      const txs = monthTxs.filter(t => t.type === 'EXPENSE' && (t.category === catKey || t.owner === catKey)).sort((a, b) => b.date.localeCompare(a.date));
+      const txs = getActiveMonthTransactions().filter(t => t.type === 'EXPENSE' && (t.category === catKey || t.owner === catKey)).sort((a, b) => b.date.localeCompare(a.date));
       const total = txs.reduce((s, t) => s + t.amount, 0);
       document.getElementById(totalElId).textContent = formatKRW(total);
 
@@ -3136,7 +3479,8 @@ service cloud.firestore {
 
       const tbody = document.getElementById(tableElId);
       if (txs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-4 px-2 text-center text-xs text-slate-400">${formatYearMonthKorean(getActiveDashboardYm())} 등록된 내역이 없습니다.</td></tr>`;
+        const koreanLabel = formatYearMonthKorean(getActiveDashboardYm());
+        tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-xs text-slate-400">${koreanLabel}에 등록된 ${catKey} 지출 내역이 없습니다.</td></tr>`;
       } else {
         tbody.innerHTML = txs.map(t => `
           <tr class="hover:bg-slate-50">
@@ -3208,11 +3552,13 @@ service cloud.firestore {
       showToast(`'${val}' 세부 항목이 추가되었습니다.`);
     };
 
-    // CFP Monthly Financial Advisor Report (Scoped to Active Month + Previous Month Comparison!)
+    // CFP Monthly Financial Advisor Report (Includes Year-End Tax Preview)
     function renderCfpReportTab() {
       const activeYm = getActiveDashboardYm();
-      const prevYm = shiftYearMonth(activeYm, -1);
       const koreanLabel = formatYearMonthKorean(activeYm);
+      const prevYm = shiftYearMonth(activeYm, -1);
+      const prevSummary = getMergedMonthlyDataset().find(r => r.month === prevYm);
+
       const monthTxs = getActiveMonthTransactions();
       const incomes = monthTxs.filter(t => t.type === 'INCOME');
       const expenses = monthTxs.filter(t => t.type === 'EXPENSE');
@@ -3226,17 +3572,27 @@ service cloud.firestore {
       const secondExp = expenses.filter(t => t.category === '둘째' || t.owner === '둘째').reduce((s, t) => s + t.amount, 0);
       const govSupport = incomes.filter(t => t.owner === '정부지원금').reduce((s, t) => s + t.amount, 0);
 
-      const allMonthlyRows = getMergedMonthlyDataset();
-      const prevRecord = allMonthlyRows.find(r => r.month === prevYm);
-      const prevSummaryHtml = prevRecord
-        ? `<div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-[11px] text-indigo-950">
-            📌 <strong>직전 달(${formatYearMonthKorean(prevYm)}) 누적 마감 기록:</strong> 총수입 ${formatKRW(prevRecord.income)} · 총지출 ${formatKRW(prevRecord.expense)} · 순저축 ${formatKRW(prevRecord.income - prevRecord.expense)} (첫째 ${formatKRW(prevRecord.first)} / 둘째 ${formatKRW(prevRecord.second)})
-           </div>`
-        : '';
-
       const targetBirthBudget = parseCommaNumber(document.getElementById('cfpTargetBirthBudget').value) || stateProfile.targetBirthBudget || 4500000;
       const remainBirthBudget = Math.max(0, targetBirthBudget - secondExp);
       const monthlyNeedForBirth = Math.round(remainBirthBudget / 4);
+
+      const prevMonthCompareHtml = prevSummary
+        ? `<p class="text-xs text-indigo-700 font-semibold leading-relaxed">📊 직전 달(${formatYearMonthKorean(prevYm)}) 마감 누적 실적: 총수입 ${formatKRW(prevSummary.income)} · 총지출 ${formatKRW(prevSummary.expense)} · 순저축 ${formatKRW(prevSummary.income - prevSummary.expense)}</p>`
+        : '';
+
+      // Year-End Tax Settlement Preview
+      const activeYear = activeYm.slice(0, 4);
+      const yearExpenses = (stateTransactions || []).filter(t => t.type === 'EXPENSE' && (t.date || '').startsWith(activeYear));
+      const yearCardTotal = yearExpenses.filter(t => t.payMode === 'CARD').reduce((s, t) => s + t.amount, 0);
+      const yearCashTotal = yearExpenses.filter(t => t.payMode === 'CASH').reduce((s, t) => s + t.amount, 0);
+      const yearMedicalTotal = yearExpenses.filter(t =>
+        ['의료/건강', '소아과/약국'].includes(t.subcategory) || /산부인과|소아과|병원|약국/.test(t.title || '')
+      ).reduce((s, t) => s + t.amount, 0);
+      const yearPostpartumTotal = yearExpenses.filter(t =>
+        /조리원/.test(t.title || '') || /조리원/.test(t.subcategory || '')
+      ).reduce((s, t) => s + t.amount, 0);
+      const deductiblePostpartum = Math.min(2000000, yearPostpartumTotal);
+      const estMedicalTaxCredit = Math.round((yearMedicalTotal + deductiblePostpartum) * 0.15);
 
       const container = document.getElementById('cfpReportContainer');
       container.innerHTML = `
@@ -3248,14 +3604,14 @@ service cloud.firestore {
           <p class="text-xs text-slate-600 leading-relaxed">
             특히 정부지원금(${formatKRW(govSupport)}) 대비 첫째(${stateProfile.child1Name}) 직접 양육비는 <strong>${formatKRW(firstExp)}</strong>로, 부모급여·아동수당 범위 안에서 안정적으로 방어되고 있습니다.
           </p>
-          ${prevSummaryHtml}
+          ${prevMonthCompareHtml}
         </div>
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-2.5">
           <h3 class="text-sm font-extrabold text-indigo-700">2. [${koreanLabel}] 카드별 소비 패턴 점검 및 실적 리밸런싱</h3>
           <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
             ${stateCards.map(c => {
-              const sp = expenses.filter(t => t.payMode === 'CARD' && t.methodName === c.name).reduce((s, t) => s + t.amount, 0);
+              const sp = expenses.filter(t => t.payMode === 'CARD' && t.methodName === c.name && !t.excludeFromCardPerf).reduce((s, t) => s + t.amount, 0);
               const pct = c.target > 0 ? Math.round((sp / c.target) * 100) : 0;
               return `<li><strong>${c.name}</strong>: ${formatKRW(sp)} 사용 (목표 ${formatKRW(c.target)} 대비 ${pct}%) — ${pct >= 100 ? '실적 달성 완료' : `추가 ${formatKRW(Math.max(0, c.target - sp))} 사용 시 혜택 구간 진입`}</li>`;
             }).join('')}
@@ -3265,7 +3621,7 @@ service cloud.firestore {
         <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs space-y-2.5">
           <h3 class="text-sm font-extrabold text-amber-800">3. 둘째(${stateProfile.child2Name}) 출산 준비 예산 & 물려주기 절감 플랜</h3>
           <p class="text-xs text-slate-700 leading-relaxed">
-            출산·조리원·신생아 용품 목표 예산 <strong>${formatKRW(targetBirthBudget)}</strong> 중 ${koreanLabel} <strong>${formatKRW(secondExp)}</strong>이 집행되었습니다. 남은 4개월간 매월 <strong>${formatKRW(monthlyNeedForBirth)}</strong>씩 별도 출산 파킹통장에 예치하면 목돈 부담 없이 출산 직후 비용을 100% 충당할 수 있습니다.
+            출산·조리원·신생아 용품 목표 예산 <strong>${formatKRW(targetBirthBudget)}</strong> 중 ${koreanLabel}에는 <strong>${formatKRW(secondExp)}</strong>이 집행되었습니다. 남은 기간 동안 매월 <strong>${formatKRW(monthlyNeedForBirth)}</strong>씩 별도 출산 파킹통장에 예치하면 목돈 부담 없이 출산 직후 비용을 100% 충당할 수 있습니다.
           </p>
           <p class="text-xs text-slate-600 leading-relaxed">
             💡 <strong>첫째(${stateProfile.child1Name}) 물려주기 절감 팁</strong>: 바운서, 아기침대, 내복, 그림책은 첫째 물품을 재사용하여 약 80~120만 원을 절감하고, 카시트·젖병소독기·위생소모품 위주로만 신규 구매하세요.
@@ -3279,6 +3635,30 @@ service cloud.firestore {
             <li><strong>국민행복카드 바우처 분리 결제</strong>: 산부인과 정밀초음파 및 약제비는 반드시 국민행복카드 바우처로만 결제하여 일반 생활비 카드 한도를 보호하세요.</li>
             <li><strong>실적 달성 카드 자동 교체</strong>: 전월 실적을 이미 100% 채운 카드는 월말까지 넣어두고, 미달성 카드로 장보기·외식 결제를 집중하세요.</li>
           </ol>
+        </div>
+
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-indigo-200/90 shadow-xs space-y-3 bg-gradient-to-br from-white to-indigo-50/30">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-indigo-900">5. 🧾 ${activeYear}년 맞벌이 연말정산 · 세액공제 미리보기 (${stateProfile.husband || '병하'} · ${stateProfile.wife || '유진'})</h3>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-bold">의료비·조리원 15% 세액공제 추적</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1">
+              <span class="text-[11px] font-bold text-slate-500">신용카드 vs 현금·지역화폐 누적</span>
+              <div class="font-extrabold text-slate-900">카드 ${formatKRW(yearCardTotal)} · 현금 ${formatKRW(yearCashTotal)}</div>
+              <p class="text-[11px] text-slate-500">총급여 25% 초과분부터는 공제율 30%인 현금영수증·지역화폐 사용이 유리합니다.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1">
+              <span class="text-[11px] font-bold text-slate-500">의료비 · 산후조리원 공제 대상 누적</span>
+              <div class="font-extrabold text-indigo-700">의료비 ${formatKRW(yearMedicalTotal)} · 조리원 ${formatKRW(deductiblePostpartum)}</div>
+              <p class="text-[11px] text-slate-500">산후조리원 비용은 출산 1회당 최대 200만 원까지 의료비 세액공제에 합산됩니다.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+              <span class="text-[11px] font-bold text-emerald-800">의료비·조리원 예상 세액공제액 (15%)</span>
+              <div class="text-base font-extrabold text-emerald-700">약 ${formatKRW(estMedicalTaxCredit)}</div>
+              <p class="text-[11px] text-emerald-800">난임·미숙아 및 산부인과·소아과 영수증을 연말정산 간소화에서 꼭 확인하세요.</p>
+            </div>
+          </div>
         </div>
       `;
     }
@@ -3424,6 +3804,7 @@ service cloud.firestore {
         document.getElementById('editTxPayMode').value = tx.payMode;
         updateMethodOptions('editTxPayMode', 'editTxMethodName');
         document.getElementById('editTxMethodName').value = tx.methodName;
+        document.getElementById('editTxExcludeCardPerf').checked = Boolean(tx.excludeFromCardPerf);
         document.getElementById('editTxCategory').value = tx.category;
         updateSubcategorySelect('editTxCategory', 'editTxSubcategory');
         document.getElementById('editTxSubcategory').value = tx.subcategory;
@@ -3433,6 +3814,7 @@ service cloud.firestore {
         document.getElementById('editTxId').value = '';
         document.getElementById('editTxType').value = 'EXPENSE';
         document.getElementById('editTxDate').value = getTodayDateString();
+        document.getElementById('editTxExcludeCardPerf').checked = false;
         document.getElementById('editTxAmount').value = '';
         document.getElementById('editTxTitle').value = '';
       }
@@ -3577,42 +3959,22 @@ service cloud.firestore {
 
       document.getElementById('btnGoAllTx').addEventListener('click', () => switchTab('transactions'));
 
-      // Shared Previous / Next / Current Month Navigation Buttons
-      const goPrevMonthFn = () => {
-        const nextYm = shiftYearMonth(getActiveDashboardYm(), -1);
-        stateProfile.activeYm = nextYm;
-        stateProfile.monthLabel = formatYearMonthKorean(nextYm);
-        renderAll();
-      };
-      const goNextMonthFn = () => {
-        const nextYm = shiftYearMonth(getActiveDashboardYm(), 1);
-        stateProfile.activeYm = nextYm;
-        stateProfile.monthLabel = formatYearMonthKorean(nextYm);
-        renderAll();
-      };
-      const resetToCurrentMonthFn = () => {
-        const currYm = getCurrentYearMonth();
-        stateProfile.activeYm = currYm;
-        stateProfile.monthLabel = formatYearMonthKorean(currYm);
-        renderAll();
-      };
+      // Active Month Switcher Controls across Dashboard, Cards, Baby & CFP Tabs
+      const goPrevMonthFn = () => setActiveDashboardMonth(shiftYearMonth(getActiveDashboardYm(), -1));
+      const goNextMonthFn = () => setActiveDashboardMonth(shiftYearMonth(getActiveDashboardYm(), 1));
+      const goCurrMonthFn = () => setActiveDashboardMonth(getCurrentYearMonth());
 
-      document.querySelectorAll('.btn-shared-prev-month').forEach(btn => btn.addEventListener('click', goPrevMonthFn));
-      document.querySelectorAll('.btn-shared-next-month').forEach(btn => btn.addEventListener('click', goNextMonthFn));
-      document.querySelectorAll('.btn-shared-curr-month').forEach(btn => btn.addEventListener('click', resetToCurrentMonthFn));
-
-      // Auto-check month rollover when returning to app tab or crossing midnight
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
-          const rolled = ensureMonthlyRollover({ notify: true, saveAfter: true });
-          if (rolled) renderAll();
-        }
+      ['btnDashPrevMonth', 'btnCardsPrevMonth', 'btnBabyPrevMonth', 'btnCfpPrevMonth'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', goPrevMonthFn);
       });
-
-      setInterval(() => {
-        const rolled = ensureMonthlyRollover({ notify: true, saveAfter: true });
-        if (rolled) renderAll();
-      }, 60000);
+      ['btnDashNextMonth', 'btnCardsNextMonth', 'btnBabyNextMonth', 'btnCfpNextMonth'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', goNextMonthFn);
+      });
+      ['#btnDashCurrMonth', '.btn-shared-curr-month', '.btn-cards-curr-month', '.btn-baby-curr-month', '.btn-cfp-curr-month'].forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => el.addEventListener('click', goCurrMonthFn));
+      });
 
       // View Switcher & Mobile Font Scale Controls
       document.getElementById('btnViewWide').addEventListener('click', () => setViewMode('WIDE'));
@@ -3641,8 +4003,10 @@ service cloud.firestore {
         document.getElementById('profHusband').value = stateProfile.husband;
         document.getElementById('profWife').value = stateProfile.wife;
         document.getElementById('profChild1Name').value = stateProfile.child1Name;
+        document.getElementById('profChild1BirthDate').value = stateProfile.child1BirthDate || '';
         document.getElementById('profChild1Age').value = stateProfile.child1Age;
         document.getElementById('profChild2Name').value = stateProfile.child2Name;
+        document.getElementById('profChild2DueDate').value = stateProfile.child2DueDate || '';
         document.getElementById('profChild2Weeks').value = stateProfile.child2Weeks;
         document.getElementById('profChild2Dday').value = stateProfile.child2Dday;
         document.getElementById('profileModal').classList.remove('hidden');
@@ -3657,18 +4021,111 @@ service cloud.firestore {
         const chosenYm = document.getElementById('profActiveYm').value || getCurrentYearMonth();
         stateProfile.activeYm = chosenYm;
         stateProfile.monthLabel = formatYearMonthKorean(chosenYm);
-        stateProfile.husband = document.getElementById('profHusband').value.trim() || '남편';
-        stateProfile.wife = document.getElementById('profWife').value.trim() || '아내';
-        stateProfile.child1Name = document.getElementById('profChild1Name').value.trim() || '첫째';
+        stateProfile.husband = document.getElementById('profHusband').value.trim() || '병하';
+        stateProfile.wife = document.getElementById('profWife').value.trim() || '유진';
+        stateProfile.child1Name = document.getElementById('profChild1Name').value.trim() || '다민';
+        stateProfile.child1BirthDate = document.getElementById('profChild1BirthDate').value || '';
         stateProfile.child1Age = document.getElementById('profChild1Age').value.trim() || '17개월';
-        stateProfile.child2Name = document.getElementById('profChild2Name').value.trim() || '둘째';
+        stateProfile.child2Name = document.getElementById('profChild2Name').value.trim() || '뽀미';
+        stateProfile.child2DueDate = document.getElementById('profChild2DueDate').value || '';
         stateProfile.child2Weeks = document.getElementById('profChild2Weeks').value.trim() || '22주';
         stateProfile.child2Dday = document.getElementById('profChild2Dday').value.trim();
+        computeDynamicBabyMetrics();
         saveState();
         document.getElementById('profileModal').classList.add('hidden');
         renderAll();
-        showToast('가족 프로필이 저장되었습니다.');
+        showToast('가족 프로필 및 아기 개월·출산 D-Day가 저장되었습니다.');
       });
+
+      // Dashboard Recurring Prompt Banner & Settlement Mode Events
+      const applyRecurringForActiveYmFn = () => {
+        const ym = getActiveDashboardYm();
+        if (!EXCLUDED_LEGACY_MONTHS.includes(ym)) {
+          stateDeletedMonths = stateDeletedMonths.filter(m => m !== ym);
+        }
+        stateRecurring.forEach(r => {
+          const dayStr = String(r.day).padStart(2, '0');
+          stateTransactions.unshift({
+            id: 't_rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            date: `${ym}-${dayStr}`,
+            type: r.type,
+            owner: r.owner,
+            payMode: r.payMode,
+            methodName: r.methodName,
+            category: r.category,
+            subcategory: r.subcategory,
+            title: `[정기] ${r.title}`,
+            amount: r.amount
+          });
+        });
+        saveState();
+        renderAll();
+        showToast(`${formatYearMonthKorean(ym)} 고정 수입·지출 ${stateRecurring.length}건이 일괄 등록되었습니다!`);
+      };
+
+      const btnBannerApply = document.getElementById('btnBannerApplyRecurring');
+      if (btnBannerApply) btnBannerApply.addEventListener('click', applyRecurringForActiveYmFn);
+
+      const btnBannerDismiss = document.getElementById('btnBannerDismissRecurring');
+      if (btnBannerDismiss) {
+        btnBannerDismiss.addEventListener('click', () => {
+          dismissedRecurringPromptYm = getActiveDashboardYm();
+          document.getElementById('recurringPromptBanner').classList.add('hidden');
+        });
+      }
+
+      const btnSettleEqual = document.getElementById('btnSettleEqual');
+      const btnSettleIncome = document.getElementById('btnSettleIncomeRatio');
+      if (btnSettleEqual && btnSettleIncome) {
+        btnSettleEqual.addEventListener('click', () => {
+          settlementSplitMode = 'EQUAL';
+          btnSettleEqual.className = 'px-2.5 py-1 rounded-lg font-bold bg-white text-indigo-700 shadow-2xs whitespace-nowrap';
+          btnSettleIncome.className = 'px-2.5 py-1 rounded-lg font-semibold text-slate-600 whitespace-nowrap';
+          renderDashboard();
+        });
+        btnSettleIncome.addEventListener('click', () => {
+          settlementSplitMode = 'INCOME';
+          btnSettleIncome.className = 'px-2.5 py-1 rounded-lg font-bold bg-white text-indigo-700 shadow-2xs whitespace-nowrap';
+          btnSettleEqual.className = 'px-2.5 py-1 rounded-lg font-semibold text-slate-600 whitespace-nowrap';
+          renderDashboard();
+        });
+      }
+
+      // Favorite Quick Presets Events
+      attachCommaFormatter(document.getElementById('newFavDefaultAmt'));
+      const btnToggleFav = document.getElementById('btnToggleAddFav');
+      if (btnToggleFav) {
+        btnToggleFav.addEventListener('click', () => {
+          document.getElementById('addFavInlineWrap').classList.toggle('hidden');
+        });
+      }
+      const btnSaveFav = document.getElementById('btnSaveCurrentAsFav');
+      if (btnSaveFav) {
+        btnSaveFav.addEventListener('click', () => {
+          const label = (document.getElementById('newFavLabel').value || '').trim();
+          if (!label) {
+            showToast('즐겨찾기 버튼 이름을 입력하세요.');
+            return;
+          }
+          stateFavorites.push({
+            id: 'fav_' + Date.now(),
+            label,
+            owner: document.getElementById('formOwner').value || '가족공통',
+            payMode: document.getElementById('formPayMode').value || 'CARD',
+            methodName: document.getElementById('formMethodName').value || '',
+            category: document.getElementById('formCategory').value || '변동지출',
+            subcategory: document.getElementById('formSubcategory').value || '식비/장보기',
+            title: (document.getElementById('formTitle').value || '').trim() || label,
+            amount: parseCommaNumber(document.getElementById('newFavDefaultAmt').value)
+          });
+          document.getElementById('newFavLabel').value = '';
+          document.getElementById('newFavDefaultAmt').value = '';
+          document.getElementById('addFavInlineWrap').classList.add('hidden');
+          saveState();
+          renderFavoritePresetsBar();
+          showToast(`⭐ '${label}' 즐겨찾기가 추가되었습니다!`);
+        });
+      }
 
       // Main Transaction Form
       document.getElementById('formDate').value = getTodayDateString();
@@ -3678,12 +4135,14 @@ service cloud.firestore {
         document.getElementById('btnFormTypeExpense').className = 'py-2 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs transition';
         document.getElementById('btnFormTypeIncome').className = 'py-2 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
         populateDynamicFormSelects();
+        toggleCardExtraOptions();
       });
       document.getElementById('btnFormTypeIncome').addEventListener('click', () => {
         currentFormType = 'INCOME';
         document.getElementById('btnFormTypeIncome').className = 'py-2 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow-xs transition';
         document.getElementById('btnFormTypeExpense').className = 'py-2 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
         populateDynamicFormSelects();
+        toggleCardExtraOptions();
       });
 
       document.getElementById('formOwner').addEventListener('change', () => {
@@ -3692,7 +4151,10 @@ service cloud.firestore {
       document.getElementById('editTxOwner').addEventListener('change', () => {
         syncOwnerToCategoryAndSub('editTxOwner', 'editTxCategory', 'editTxSubcategory', false);
       });
-      document.getElementById('formPayMode').addEventListener('change', () => updateMethodOptions('formPayMode', 'formMethodName'));
+      document.getElementById('formPayMode').addEventListener('change', () => {
+        updateMethodOptions('formPayMode', 'formMethodName');
+        toggleCardExtraOptions();
+      });
       document.getElementById('formCategory').addEventListener('change', () => {
         syncCategoryToOwnerAndSub('formCategory', 'formOwner', 'formSubcategory');
       });
@@ -3710,29 +4172,72 @@ service cloud.firestore {
           else if (catVal === '첫째' || catVal === '둘째') ownerVal = catVal;
         }
         const chosenDate = document.getElementById('formDate').value || getTodayDateString();
-        const ym = chosenDate.slice(0, 7);
-        if (ym && !EXCLUDED_LEGACY_MONTHS.includes(ym)) {
-          stateDeletedMonths = stateDeletedMonths.filter(m => m !== ym);
+        const payModeVal = document.getElementById('formPayMode').value;
+        const methodVal = document.getElementById('formMethodName').value;
+        const subcatVal = document.getElementById('formSubcategory').value;
+        const totalAmt = parseCommaNumber(document.getElementById('formAmount').value);
+        const baseTitle = document.getElementById('formTitle').value.trim();
+        const installmentMonths = (currentFormType === 'EXPENSE' && payModeVal === 'CARD')
+          ? (Number(document.getElementById('formInstallment').value) || 1)
+          : 1;
+        const excludePerf = (currentFormType === 'EXPENSE' && payModeVal === 'CARD')
+          ? Boolean(document.getElementById('formExcludeCardPerf').checked)
+          : false;
+
+        if (installmentMonths > 1) {
+          const basePart = Math.floor(totalAmt / installmentMonths);
+          const remainder = totalAmt - (basePart * installmentMonths);
+          const baseYm = chosenDate.slice(0, 7);
+          const dayPart = chosenDate.slice(8, 10) || '01';
+          for (let i = 0; i < installmentMonths; i++) {
+            const targetYm = shiftYearMonth(baseYm, i);
+            if (!EXCLUDED_LEGACY_MONTHS.includes(targetYm)) {
+              stateDeletedMonths = stateDeletedMonths.filter(m => m !== targetYm);
+            }
+            const partAmt = i === 0 ? (basePart + remainder) : basePart;
+            stateTransactions.unshift({
+              id: `t_${Date.now()}_${i}`,
+              date: `${targetYm}-${dayPart}`,
+              type: currentFormType,
+              owner: ownerVal,
+              payMode: payModeVal,
+              methodName: methodVal,
+              category: catVal,
+              subcategory: subcatVal,
+              amount: partAmt,
+              title: `${baseTitle} [${i + 1}/${installmentMonths}개월 할부]`,
+              excludeFromCardPerf: excludePerf
+            });
+          }
+          showToast(`${installmentMonths}개월 할부 내역이 매월 자동 분할 등록되었습니다!`);
+        } else {
+          const ym = chosenDate.slice(0, 7);
+          if (ym && !EXCLUDED_LEGACY_MONTHS.includes(ym)) {
+            stateDeletedMonths = stateDeletedMonths.filter(m => m !== ym);
+          }
+          stateTransactions.unshift({
+            id: 't_' + Date.now(),
+            date: chosenDate,
+            type: currentFormType,
+            owner: ownerVal,
+            payMode: payModeVal,
+            methodName: methodVal,
+            category: catVal,
+            subcategory: subcatVal,
+            amount: totalAmt,
+            title: baseTitle,
+            excludeFromCardPerf: excludePerf
+          });
+          showToast('새 내역이 가계부에 등록되었습니다.');
         }
-        const newTx = {
-          id: 't_' + Date.now(),
-          date: chosenDate,
-          type: currentFormType,
-          owner: ownerVal,
-          payMode: document.getElementById('formPayMode').value,
-          methodName: document.getElementById('formMethodName').value,
-          category: catVal,
-          subcategory: document.getElementById('formSubcategory').value,
-          amount: parseCommaNumber(document.getElementById('formAmount').value),
-          title: document.getElementById('formTitle').value.trim()
-        };
-        stateTransactions.unshift(newTx);
+
         document.getElementById('formDate').value = getTodayDateString();
         document.getElementById('formAmount').value = '';
         document.getElementById('formTitle').value = '';
+        document.getElementById('formInstallment').value = '1';
+        document.getElementById('formExcludeCardPerf').checked = false;
         saveState();
         renderAll();
-        showToast('새 내역이 가계부에 등록되었습니다.');
       });
 
       // Quick Add / Edit Modal
@@ -3772,7 +4277,10 @@ service cloud.firestore {
           category: catVal,
           subcategory: document.getElementById('editTxSubcategory').value,
           amount: parseCommaNumber(document.getElementById('editTxAmount').value),
-          title: document.getElementById('editTxTitle').value.trim()
+          title: document.getElementById('editTxTitle').value.trim(),
+          excludeFromCardPerf: txTypeVal === 'EXPENSE' && document.getElementById('editTxPayMode').value === 'CARD'
+            ? Boolean(document.getElementById('editTxExcludeCardPerf').checked)
+            : false
         };
         if (id) {
           const idx = stateTransactions.findIndex(t => t.id === id);
@@ -3879,21 +4387,20 @@ service cloud.firestore {
       document.getElementById('btnOpenMonthlyModal').addEventListener('click', () => openMonthlyEdit(getCurrentYearMonth()));
       document.getElementById('monthlyChartWindowSize').addEventListener('change', (e) => {
         monthlyChartWindowSize = e.target.value;
-        monthlyChartUserPaged = false;
+        monthlyChartOffset = 0;
         renderMonthlyFlowTab();
       });
       document.getElementById('btnChartPrevMonth').addEventListener('click', () => {
         if (monthlyChartOffset > 0) {
-          monthlyChartUserPaged = true;
           monthlyChartOffset--;
           renderMonthlyFlowTab();
         }
       });
       document.getElementById('btnChartNextMonth').addEventListener('click', () => {
-        monthlyChartUserPaged = true;
         monthlyChartOffset++;
         renderMonthlyFlowTab();
       });
+
       ['monthlyFlowChartCanvas', 'monthlySubTrendChartCanvas'].forEach(canvasId => {
         const cEl = document.getElementById(canvasId);
         if (!cEl) return;
@@ -3906,21 +4413,19 @@ service cloud.firestore {
           const dx = e.changedTouches[0].clientX - touchStartX;
           touchStartX = null;
           if (Math.abs(dx) > 40) {
-            monthlyChartUserPaged = true;
             if (dx < 0) { monthlyChartOffset++; renderMonthlyFlowTab(); }
             else if (dx > 0 && monthlyChartOffset > 0) { monthlyChartOffset--; renderMonthlyFlowTab(); }
           }
         }, { passive: true });
       });
+
       ['btnCloseMonthlyModal', 'btnCancelMonthlyModal'].forEach(id => {
         document.getElementById(id).addEventListener('click', () => document.getElementById('monthlyModal').classList.add('hidden'));
       });
       document.getElementById('monthlyEditForm').addEventListener('submit', e => {
         e.preventDefault();
         const month = document.getElementById('mFormMonth').value;
-        if (!EXCLUDED_LEGACY_MONTHS.includes(month)) {
-          stateDeletedMonths = stateDeletedMonths.filter(m => m !== month);
-        }
+        stateDeletedMonths = stateDeletedMonths.filter(m => m !== month);
         const entry = {
           month,
           income: parseCommaNumber(document.getElementById('mFormIncome').value),
@@ -3942,10 +4447,11 @@ service cloud.firestore {
       // Budget Modal
       const openBudgetFn = () => {
         const wrap = document.getElementById('budgetInputsWrap');
-        wrap.innerHTML = Object.keys(stateBudgets).map(cat => `
+        const activeCats = ['고정지출', '변동지출', '첫째', '둘째'];
+        wrap.innerHTML = activeCats.map(cat => `
           <div class="flex items-center justify-between gap-2">
             <label class="font-bold text-slate-700">${cat} 월 예산(원)</label>
-            <input type="text" data-budget-cat="${cat}" value="${formatComma(stateBudgets[cat])}" class="rounded-xl border border-slate-200 px-3 py-1.5 font-extrabold text-right w-40">
+            <input type="text" data-budget-cat="${cat}" value="${formatComma(stateBudgets[cat] || 500000)}" class="rounded-xl border border-slate-200 px-3 py-1.5 font-extrabold text-right w-40">
           </div>
         `).join('');
         wrap.querySelectorAll('input').forEach(inp => attachCommaFormatter(inp));
@@ -3983,7 +4489,7 @@ service cloud.firestore {
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = `패밀리포켓_가계부내역_${getTodayDateString()}.csv`;
+        link.download = `패밀리포켓_가계부내역_${new Date().toISOString().slice(0, 10)}.csv`;
         link.click();
         showToast('엑셀(CSV) 파일이 다운로드되었습니다.');
       });
@@ -3992,7 +4498,7 @@ service cloud.firestore {
         const blob = new Blob([JSON.stringify(buildFullBackupPayload(), null, 2)], { type: 'application/json' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = `family_pocket_backup_${getTodayDateString()}.json`;
+        link.download = `family_pocket_backup_${new Date().toISOString().slice(0, 10)}.json`;
         link.click();
         showToast('통합 백업 파일(.json)이 저장되었습니다.');
       });
@@ -4002,7 +4508,7 @@ service cloud.firestore {
         if (!file) return;
         const reader = new FileReader();
         reader.onload = ev => {
-          applyCloudPayloadString(ev.target.result, Date.now(), 'manual_restore', true);
+          applyCloudPayloadString(ev.target.result, Date.now(), 'manual_restore');
           saveState();
           document.getElementById('backupModal').classList.add('hidden');
           showToast('백업 파일에서 데이터가 복원되었습니다!');
@@ -4021,7 +4527,7 @@ service cloud.firestore {
       document.getElementById('btnRestoreFromCode').addEventListener('click', () => {
         const raw = document.getElementById('backupCodeTextarea').value.trim();
         if (!raw) return;
-        applyCloudPayloadString(raw, Date.now(), 'manual_code', true);
+        applyCloudPayloadString(raw, Date.now(), 'manual_code');
         saveState();
         document.getElementById('backupModal').classList.add('hidden');
         showToast('백업 코드로 데이터가 복원되었습니다!');
@@ -4178,10 +4684,6 @@ service cloud.firestore {
       document.getElementById('btnAddDirectFromSms').addEventListener('click', () => {
         if (!lastParsedSmsObject) lastParsedSmsObject = parseSmsToPureJson(document.getElementById('smsRawInput').value);
         const mapped = mapParsedSmsToInternalTx(lastParsedSmsObject);
-        const ym = (mapped.date || '').slice(0, 7);
-        if (ym && !EXCLUDED_LEGACY_MONTHS.includes(ym)) {
-          stateDeletedMonths = stateDeletedMonths.filter(m => m !== ym);
-        }
         stateTransactions.unshift(mapped);
         saveState();
         renderAll();
@@ -4208,10 +4710,10 @@ service cloud.firestore {
         stateMonthlyHistory = JSON.parse(JSON.stringify(INITIAL_MONTHLY_HISTORY));
         stateDeletedMonths = [...EXCLUDED_LEGACY_MONTHS];
         monthlyChartOffset = 0;
-        monthlyChartUserPaged = false;
         stateBudgets = { ...INITIAL_BUDGETS };
         stateRecurring = JSON.parse(JSON.stringify(INITIAL_RECURRING));
         stateVouchers = JSON.parse(JSON.stringify(INITIAL_VOUCHERS));
+        stateFavorites = JSON.parse(JSON.stringify(INITIAL_FAVORITES));
         CATEGORY_MAP = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
         ensureMonthlyRollover({ notify: false, saveAfter: false });
         saveState();
@@ -4279,17 +4781,19 @@ service cloud.firestore {
       renderAll();
     };
 
-    function registerPwaHomeIcon() {
-      // Uses static ./icon-192.png, ./icon-512.png, and ./manifest.json in <head>
-    }
-
     // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
-      registerPwaHomeIcon();
       loadState();
       initEvents();
       renderAll();
       initFirebaseCloudSync();
+
+      // Auto-check month rollover at midnight if app stays open across months
+      setInterval(() => {
+        if (ensureMonthlyRollover({ notify: true, saveAfter: true })) {
+          renderAll();
+        }
+      }, 60000);
 
       if (window.innerWidth < 640) {
         setViewMode('MOBILE');
@@ -4299,7 +4803,7 @@ service cloud.firestore {
       const guideModal = document.getElementById('cloudGuideModal');
       if (syncBtn) {
         syncBtn.addEventListener('click', async () => {
-          const ok = await pullStateFromCloudRest(true, true);
+          const ok = await pullStateFromCloudRest(true);
           if (ok) {
             await pushStateToCloud(true);
             showToast('✅ 실시간 클라우드와 동기화되었습니다!');
@@ -4319,7 +4823,7 @@ service cloud.firestore {
         retryBtn.addEventListener('click', async () => {
           retryBtn.textContent = '연결 확인 중...';
           await initFirebaseCloudSync();
-          const ok = await pullStateFromCloudRest(true, true);
+          const ok = await pullStateFromCloudRest(true);
           retryBtn.textContent = '🔄 지금 실시간 연결 재시도';
           if (ok || cloudApiReady) {
             if (guideModal) guideModal.classList.add('hidden');
